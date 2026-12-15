@@ -269,7 +269,7 @@ $tabs_array = array(
 									</th>
 									<td>
 										<?php
-										$usage_tracking = ! empty( $app_settings['enable_usage_tracking'] ) ? $app_settings['enable_usage_tracking'] : false;
+										$usage_tracking = (bool) get_option( 'seedprod_allow_usage_tracking' );
 										?>
 										<label for="seedprod-usage-tracking">
 											<input type="checkbox" 
@@ -277,11 +277,11 @@ $tabs_array = array(
 													name="seedprod_usage_tracking" 
 													value="1" 
 													<?php checked( $usage_tracking, true ); ?> />
-											<?php esc_html_e( 'Help improve SeedProd by sharing anonymous usage data', 'coming-soon' ); ?>
+											<?php esc_html_e( 'Help improve SeedProd by sharing usage data.', 'coming-soon' ); ?>
 										</label>
 										<p class="description">
 											<a href="<?php echo esc_url( seedprod_lite_get_external_link( 'https://www.seedprod.com/docs/usage-tracking/', 'settings-usage-tracking', seedprod_lite_v2_is_lite_view() ? 'liteplugin' : 'proplugin' ) ); ?>" target="_blank">
-												<?php esc_html_e( 'Learn More', 'coming-soon' ); ?>
+												<?php esc_html_e( 'See what we collect', 'coming-soon' ); ?>
 											</a>
 										</p>
 									</td>

@@ -211,6 +211,7 @@ img,video{max-width:100%;height:auto}
 .sp-justify-evenly{justify-content:space-evenly}
 .sp-justify-items-center{justify-items:center}
 .sp-gap-1{gap:.25rem}
+.sp-gap-1\.5{gap:.375rem}
 .sp-gap-2{gap:.5rem}
 .sp-gap-3{gap:.75rem}
 .sp-gap-4{gap:1rem}
@@ -371,6 +372,7 @@ img,video{max-width:100%;height:auto}
 .sp-text-green{--tw-text-opacity:1;color:rgb(15 138 94 / var(--tw-text-opacity,1))}
 .sp-text-neutral{--tw-text-opacity:1;color:rgb(35 8 32 / var(--tw-text-opacity,1))}
 .sp-text-neutral-10{--tw-text-opacity:1;color:rgb(237 235 237 / var(--tw-text-opacity,1))}
+.sp-text-neutral-15{--tw-text-opacity:1;color:rgb(222 218 222 / var(--tw-text-opacity,1))}
 .sp-text-neutral-20{--tw-text-opacity:1;color:rgb(211 206 210 / var(--tw-text-opacity,1))}
 .sp-text-neutral-40{--tw-text-opacity:1;color:rgb(167 156 166 / var(--tw-text-opacity,1))}
 .sp-text-neutral-60{--tw-text-opacity:1;color:rgb(123 107 122 / var(--tw-text-opacity,1))}
@@ -1545,6 +1547,8 @@ to{transform:scale(1);opacity:.7}
 .sp-header-block-link{pointer-events:none}
 .sp-dynamic-image-modal .seedprod-modal-container{max-width:760px !important}
 .sp-dynamic-image-edit-modal .seedprod-modal-container{max-width:960px !important}
+.sp-dynamic-text-modal .seedprod-modal-container,.sp-dynamic-image-modal .seedprod-modal-container,.sp-dynamic-image-edit-modal .seedprod-modal-container{margin:40px auto !important}
+.sp-dynamic-text-modal .seedprod-modal-body,.sp-dynamic-image-modal .seedprod-modal-body,.sp-dynamic-image-edit-modal .seedprod-modal-body{max-height:calc(100vh - 80px) !important}
 .sp-mobile-view .gutter.gutter-horizontal{margin-left:0 !important;margin-right:0 !important;cursor:pointer;min-height:0}
 .sp-image-carousel-image-wrapper::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:var(--after-bg);opacity:var(--after-bg-opacity);pointer-events:none}
 .sp-imagecarousels-wrapper .sp-flex>.sp-imagecarousel-wrapper[style*="opacity: 1"]{position:relative !important;z-index:5 !important;pointer-events:auto !important}

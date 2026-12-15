@@ -7970,10 +7970,43 @@ page plugin.', 'coming-soon' ),
 	__( 'Credits:', 'coming-soon' ),
 
 	// Reference: src/components/OpenAIImageControl.vue
+	__( 'Manage your whole site with the AI you already use', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIImageControl.vue
+	__( 'Ask Claude or ChatGPT to build SeedProd pages and fill in missing alt text.', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIImageControl.vue
+	__( 'Install WPVibe', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIImageControl.vue
+	__( 'Free plugin and free plan', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIImageControl.vue
+	__( 'Activate WPVibe', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIImageControl.vue
+	__( 'Installing…', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIImageControl.vue
+	__( 'Activating…', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIImageControl.vue
+	__( 'Set up WPVibe', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIImageControl.vue
+	__( 'Open the plugin installer', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIImageControl.vue
+	__( 'Open the Plugins page', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIImageControl.vue
 	__( 'Image edit failed — please try again or pick a different source image.', 'coming-soon' ),
 
 	// Reference: src/components/OpenAIImageControl.vue
 	__( 'Image edit failed — please try again.', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIImageControl.vue
+	__( 'The editor could not load this image. Upload it to your Media Library and try again.', 'coming-soon' ),
 
 	// Reference: src/components/OpenAIImageControl.vue
 	// Reference: src/components/OpenAIImageControl.vue
@@ -8231,6 +8264,15 @@ page plugin.', 'coming-soon' ),
 
 	// Reference: src/components/OpenAIControl.vue
 	__( 'Your Patience is Appreciated! Expected wait: 45 seconds', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIControl.vue
+	__( 'Build whole pages with Claude or ChatGPT.', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIControl.vue
+	__( 'Try WPVibe', 'coming-soon' ),
+
+	// Reference: src/components/OpenAIControl.vue
+	__( 'Build the rest of this page with WPVibe', 'coming-soon' ),
 
 	// Reference: src/components/NavOptions.vue
 	__( 'Active Text Color', 'coming-soon' ),

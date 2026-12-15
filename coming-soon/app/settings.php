@@ -139,10 +139,8 @@ function seedprod_lite_save_app_settings() {
 			// Edit Button.
 			if ( isset( $app_settings['disable_seedprod_button'] ) && 'true' === $app_settings['disable_seedprod_button'] ) {
 				$new_app_settings['disable_seedprod_button'] = true;
-				update_option( 'seedprod_allow_usage_tracking', true );
 			} else {
 				$new_app_settings['disable_seedprod_button'] = false;
-				update_option( 'seedprod_allow_usage_tracking', false );
 			}
 
 			// Usage Tracking.

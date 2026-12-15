@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Coming Soon Page, Maintenance Mode, Landing Pages & WordPress Website Builder by SeedProd 6.20.13\n"
+"Project-Id-Version: Coming Soon Page, Maintenance Mode, Landing Pages & WordPress Website Builder by SeedProd 6.20.14\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/coming-soon\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T12:25:19+00:00\n"
+"POT-Creation-Date: 2026-12-14T14:59:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: coming-soon\n"
@@ -707,7 +707,7 @@ msgstr ""
 #: admin/class-seedprod-admin.php:674
 #: admin/class-seedprod-admin.php:1229
 #: admin/class-seedprod-admin.php:1476
-#: languages/seedprod-lite.php:9422
+#: languages/seedprod-lite.php:9464
 msgid "Custom Code"
 msgstr ""
 
@@ -1397,7 +1397,7 @@ msgid "%s ago"
 msgstr ""
 
 #: admin/includes/class-seedprod-landing-pages-table.php:217
-#: languages/seedprod-lite.php:9227
+#: languages/seedprod-lite.php:9269
 msgid "F j, Y"
 msgstr ""
 
@@ -3180,11 +3180,11 @@ msgid "Enable Usage Tracking"
 msgstr ""
 
 #: admin/partials/seedprod-admin-settings.php:280
-msgid "Help improve SeedProd by sharing anonymous usage data"
+msgid "Help improve SeedProd by sharing usage data."
 msgstr ""
 
 #: admin/partials/seedprod-admin-settings.php:284
-msgid "Learn More"
+msgid "See what we collect"
 msgstr ""
 
 #: admin/partials/seedprod-admin-settings.php:292
@@ -3257,7 +3257,7 @@ msgid "Loading subscribers..."
 msgstr ""
 
 #: admin/partials/seedprod-admin-settings.php:478
-#: languages/seedprod-lite.php:8519
+#: languages/seedprod-lite.php:8561
 msgid "Bulk Actions"
 msgstr ""
 
@@ -3267,7 +3267,7 @@ msgid "Apply"
 msgstr ""
 
 #: admin/partials/seedprod-admin-settings.php:489
-#: languages/seedprod-lite.php:8522
+#: languages/seedprod-lite.php:8564
 msgid "items"
 msgstr ""
 
@@ -3695,7 +3695,7 @@ msgid "Single Post"
 msgstr ""
 
 #: admin/partials/seedprod-admin-website-builder.php:361
-#: languages/seedprod-lite.php:9200
+#: languages/seedprod-lite.php:9242
 msgid "Archive"
 msgstr ""
 
@@ -3883,7 +3883,7 @@ msgid "Column"
 msgstr ""
 
 #: app/functions-utils.php:178
-#: languages/seedprod-lite.php:8821
+#: languages/seedprod-lite.php:8863
 msgid "Headline"
 msgstr ""
 
@@ -3893,7 +3893,7 @@ msgid "Text"
 msgstr ""
 
 #: app/functions-utils.php:198
-#: languages/seedprod-lite.php:9900
+#: languages/seedprod-lite.php:9942
 msgid "List"
 msgstr ""
 
@@ -3931,12 +3931,12 @@ msgid " Payment Button"
 msgstr ""
 
 #: app/functions-utils.php:267
-#: languages/seedprod-lite.php:8861
+#: languages/seedprod-lite.php:8903
 msgid "Giveaway"
 msgstr ""
 
 #: app/functions-utils.php:278
-#: languages/seedprod-lite.php:8347
+#: languages/seedprod-lite.php:8389
 msgid "MyPayKit"
 msgstr ""
 
@@ -4041,7 +4041,7 @@ msgid "Star Rating"
 msgstr ""
 
 #: app/functions-utils.php:528
-#: languages/seedprod-lite.php:10329
+#: languages/seedprod-lite.php:10371
 msgid "Accordion"
 msgstr ""
 
@@ -4055,7 +4055,7 @@ msgid "Login Form"
 msgstr ""
 
 #: app/functions-utils.php:556
-#: languages/seedprod-lite.php:8825
+#: languages/seedprod-lite.php:8867
 msgid "Google Maps"
 msgstr ""
 
@@ -4100,7 +4100,7 @@ msgid "Advanced Gallery"
 msgstr ""
 
 #: app/functions-utils.php:686
-#: languages/seedprod-lite.php:8977
+#: languages/seedprod-lite.php:9019
 msgid "Gallery"
 msgstr ""
 
@@ -4167,12 +4167,12 @@ msgid "Posts"
 msgstr ""
 
 #: app/functions-utils.php:844
-#: languages/seedprod-lite.php:10281
+#: languages/seedprod-lite.php:10323
 msgid "Alert"
 msgstr ""
 
 #: app/functions-utils.php:860
-#: languages/seedprod-lite.php:9323
+#: languages/seedprod-lite.php:9365
 msgid "Post Title"
 msgstr ""
 
@@ -4181,7 +4181,7 @@ msgid "Post Content"
 msgstr ""
 
 #: app/functions-utils.php:884
-#: languages/seedprod-lite.php:9326
+#: languages/seedprod-lite.php:9368
 msgid "Post Excerpt"
 msgstr ""
 
@@ -4210,12 +4210,12 @@ msgid "Post Info"
 msgstr ""
 
 #: app/functions-utils.php:970
-#: languages/seedprod-lite.php:9194
+#: languages/seedprod-lite.php:9236
 msgid "Archive Title"
 msgstr ""
 
 #: app/functions-utils.php:992
-#: languages/seedprod-lite.php:9350
+#: languages/seedprod-lite.php:9392
 msgid "Site Logo"
 msgstr ""
 
@@ -4282,7 +4282,7 @@ msgid "Product Data Tabs"
 msgstr ""
 
 #: app/functions-utils.php:1195
-#: languages/seedprod-lite.php:8753
+#: languages/seedprod-lite.php:8795
 msgid "Hotspot"
 msgstr ""
 
@@ -4347,219 +4347,219 @@ msgstr ""
 msgid "Too many redirects."
 msgstr ""
 
-#: app/functions-utils.php:2454
+#: app/functions-utils.php:2465
 msgid "1 Hour"
 msgstr ""
 
-#: app/functions-utils.php:2455
+#: app/functions-utils.php:2466
 msgid "2 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2456
+#: app/functions-utils.php:2467
 msgid "3 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2457
+#: app/functions-utils.php:2468
 msgid "4 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2458
+#: app/functions-utils.php:2469
 msgid "5 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2459
+#: app/functions-utils.php:2470
 msgid "6 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2460
+#: app/functions-utils.php:2471
 msgid "7 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2461
+#: app/functions-utils.php:2472
 msgid "8 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2462
+#: app/functions-utils.php:2473
 msgid "9 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2463
+#: app/functions-utils.php:2474
 msgid "10 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2464
+#: app/functions-utils.php:2475
 msgid "11 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2465
+#: app/functions-utils.php:2476
 msgid "12 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2466
+#: app/functions-utils.php:2477
 msgid "13 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2467
+#: app/functions-utils.php:2478
 msgid "14 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2468
+#: app/functions-utils.php:2479
 msgid "15 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2469
+#: app/functions-utils.php:2480
 msgid "16 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2470
+#: app/functions-utils.php:2481
 msgid "17 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2471
+#: app/functions-utils.php:2482
 msgid "18 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2472
+#: app/functions-utils.php:2483
 msgid "19 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2473
+#: app/functions-utils.php:2484
 msgid "20 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2474
+#: app/functions-utils.php:2485
 msgid "21 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2475
+#: app/functions-utils.php:2486
 msgid "22 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2476
+#: app/functions-utils.php:2487
 msgid "23 Hours"
 msgstr ""
 
-#: app/functions-utils.php:2477
+#: app/functions-utils.php:2488
 msgid "1 Day"
 msgstr ""
 
-#: app/functions-utils.php:2478
+#: app/functions-utils.php:2489
 msgid "2 Days"
 msgstr ""
 
-#: app/functions-utils.php:2479
+#: app/functions-utils.php:2490
 msgid "3 Days"
 msgstr ""
 
-#: app/functions-utils.php:2480
+#: app/functions-utils.php:2491
 msgid "4 Days"
 msgstr ""
 
-#: app/functions-utils.php:2481
+#: app/functions-utils.php:2492
 msgid "5 Days"
 msgstr ""
 
-#: app/functions-utils.php:2482
+#: app/functions-utils.php:2493
 msgid "6 Days"
 msgstr ""
 
-#: app/functions-utils.php:2483
+#: app/functions-utils.php:2494
 msgid "7 Days"
 msgstr ""
 
-#: app/functions-utils.php:2484
+#: app/functions-utils.php:2495
 msgid "8 Days"
 msgstr ""
 
-#: app/functions-utils.php:2485
+#: app/functions-utils.php:2496
 msgid "9 Days"
 msgstr ""
 
-#: app/functions-utils.php:2486
+#: app/functions-utils.php:2497
 msgid "10 Days"
 msgstr ""
 
-#: app/functions-utils.php:2487
+#: app/functions-utils.php:2498
 msgid "11 Days"
 msgstr ""
 
-#: app/functions-utils.php:2488
+#: app/functions-utils.php:2499
 msgid "12 Days"
 msgstr ""
 
-#: app/functions-utils.php:2489
+#: app/functions-utils.php:2500
 msgid "13 Days"
 msgstr ""
 
-#: app/functions-utils.php:2490
+#: app/functions-utils.php:2501
 msgid "14 Days"
 msgstr ""
 
-#: app/functions-utils.php:2491
+#: app/functions-utils.php:2502
 msgid "15 Days"
 msgstr ""
 
-#: app/functions-utils.php:2492
+#: app/functions-utils.php:2503
 msgid "16 Days"
 msgstr ""
 
-#: app/functions-utils.php:2493
+#: app/functions-utils.php:2504
 msgid "17 Days"
 msgstr ""
 
-#: app/functions-utils.php:2494
+#: app/functions-utils.php:2505
 msgid "18 Days"
 msgstr ""
 
-#: app/functions-utils.php:2495
+#: app/functions-utils.php:2506
 msgid "19 Days"
 msgstr ""
 
-#: app/functions-utils.php:2496
+#: app/functions-utils.php:2507
 msgid "20 Days"
 msgstr ""
 
-#: app/functions-utils.php:2497
+#: app/functions-utils.php:2508
 msgid "21 Days"
 msgstr ""
 
-#: app/functions-utils.php:2498
+#: app/functions-utils.php:2509
 msgid "22 Days"
 msgstr ""
 
-#: app/functions-utils.php:2499
+#: app/functions-utils.php:2510
 msgid "23 Days"
 msgstr ""
 
-#: app/functions-utils.php:2500
+#: app/functions-utils.php:2511
 msgid "24 Days"
 msgstr ""
 
-#: app/functions-utils.php:2501
+#: app/functions-utils.php:2512
 msgid "25 Days"
 msgstr ""
 
-#: app/functions-utils.php:2502
+#: app/functions-utils.php:2513
 msgid "26 Days"
 msgstr ""
 
-#: app/functions-utils.php:2503
+#: app/functions-utils.php:2514
 msgid "27 Days"
 msgstr ""
 
-#: app/functions-utils.php:2504
+#: app/functions-utils.php:2515
 msgid "28 Days"
 msgstr ""
 
-#: app/functions-utils.php:2505
+#: app/functions-utils.php:2516
 msgid "29 Days"
 msgstr ""
 
-#: app/functions-utils.php:2506
+#: app/functions-utils.php:2517
 msgid "30 Days"
 msgstr ""
 
-#: app/functions-utils.php:2507
+#: app/functions-utils.php:2518
 msgid "1 Year"
 msgstr ""
 
@@ -4798,7 +4798,7 @@ msgid "Options"
 msgstr ""
 
 #: app/render-dynamic-tags.php:1132
-#: languages/seedprod-lite.php:9180
+#: languages/seedprod-lite.php:9222
 msgid "Select Key"
 msgstr ""
 
@@ -4810,11 +4810,11 @@ msgstr ""
 msgid "Error Updating Settings"
 msgstr ""
 
-#: app/settings.php:173
+#: app/settings.php:171
 msgid "App Settings Updated"
 msgstr ""
 
-#: app/settings.php:179
+#: app/settings.php:177
 msgid "Error Updating App Settings"
 msgstr ""
 
@@ -10496,2946 +10496,3002 @@ msgid "Credits:"
 msgstr ""
 
 #: languages/seedprod-lite.php:7973
-msgid "Image edit failed — please try again or pick a different source image."
+msgid "Manage your whole site with the AI you already use"
 msgstr ""
 
 #: languages/seedprod-lite.php:7976
+msgid "Ask Claude or ChatGPT to build SeedProd pages and fill in missing alt text."
+msgstr ""
+
+#: languages/seedprod-lite.php:7979
+msgid "Install WPVibe"
+msgstr ""
+
+#: languages/seedprod-lite.php:7982
+msgid "Free plugin and free plan"
+msgstr ""
+
+#: languages/seedprod-lite.php:7985
+msgid "Activate WPVibe"
+msgstr ""
+
+#: languages/seedprod-lite.php:7988
+msgid "Installing…"
+msgstr ""
+
+#: languages/seedprod-lite.php:7991
+msgid "Activating…"
+msgstr ""
+
+#: languages/seedprod-lite.php:7994
+msgid "Set up WPVibe"
+msgstr ""
+
+#: languages/seedprod-lite.php:7997
+msgid "Open the plugin installer"
+msgstr ""
+
+#: languages/seedprod-lite.php:8000
+msgid "Open the Plugins page"
+msgstr ""
+
+#: languages/seedprod-lite.php:8003
+msgid "Image edit failed — please try again or pick a different source image."
+msgstr ""
+
+#: languages/seedprod-lite.php:8006
 msgid "Image edit failed — please try again."
 msgstr ""
 
-#: languages/seedprod-lite.php:7980
-msgid "Image generation failed — please try again."
-msgstr ""
-
-#: languages/seedprod-lite.php:7983
-msgid "Variations failed — please try again or pick a different source image."
-msgstr ""
-
-#: languages/seedprod-lite.php:7986
-msgid "Variations failed — please try again."
-msgstr ""
-
-#: languages/seedprod-lite.php:7989
-msgid "Generate AI Text"
-msgstr ""
-
-#: languages/seedprod-lite.php:7992
-msgid "Generate Text"
-msgstr ""
-
-#: languages/seedprod-lite.php:7995
-msgid "Write with AI"
-msgstr ""
-
-#: languages/seedprod-lite.php:7998
-msgid "Describe your text."
-msgstr ""
-
-#: languages/seedprod-lite.php:8001
-msgid "New Prompt"
-msgstr ""
-
-#: languages/seedprod-lite.php:8004
-msgid "Simple Language"
-msgstr ""
-
-#: languages/seedprod-lite.php:8007
-msgid "Make it longer"
-msgstr ""
-
-#: languages/seedprod-lite.php:8010
-msgid "Make it shorter"
+#: languages/seedprod-lite.php:8009
+msgid "The editor could not load this image. Upload it to your Media Library and try again."
 msgstr ""
 
 #: languages/seedprod-lite.php:8013
-msgid "Change text tone"
+msgid "Image generation failed — please try again."
 msgstr ""
 
 #: languages/seedprod-lite.php:8016
-msgid "Translate text to"
+msgid "Variations failed — please try again or pick a different source image."
 msgstr ""
 
 #: languages/seedprod-lite.php:8019
-msgid "Choose Tone"
+msgid "Variations failed — please try again."
 msgstr ""
 
 #: languages/seedprod-lite.php:8022
-msgid "Choose Language"
+msgid "Generate AI Text"
 msgstr ""
 
 #: languages/seedprod-lite.php:8025
-msgid "Write a catchy slogan for "
+msgid "Generate Text"
 msgstr ""
 
 #: languages/seedprod-lite.php:8028
-msgid "Write a page title for "
+msgid "Write with AI"
 msgstr ""
 
 #: languages/seedprod-lite.php:8031
-msgid "Suggest a 5 word headline for "
+msgid "Describe your text."
 msgstr ""
 
 #: languages/seedprod-lite.php:8034
-msgid "Write an interesting title for "
+msgid "New Prompt"
 msgstr ""
 
 #: languages/seedprod-lite.php:8037
-msgid "Write a section header for"
+msgid "Simple Language"
 msgstr ""
 
 #: languages/seedprod-lite.php:8040
-msgid " ... "
+msgid "Make it longer"
 msgstr ""
 
 #: languages/seedprod-lite.php:8043
-msgid "Create a list for "
+msgid "Make it shorter"
 msgstr ""
 
 #: languages/seedprod-lite.php:8046
-msgid "Write about us section for "
+msgid "Change text tone"
 msgstr ""
 
 #: languages/seedprod-lite.php:8049
-msgid "Write a product description for"
+msgid "Translate text to"
 msgstr ""
 
 #: languages/seedprod-lite.php:8052
-msgid "Write a short content for "
+msgid "Choose Tone"
 msgstr ""
 
 #: languages/seedprod-lite.php:8055
-msgid "Write 50 words content for "
+msgid "Choose Language"
 msgstr ""
 
 #: languages/seedprod-lite.php:8058
-msgid "English"
+msgid "Write a catchy slogan for "
 msgstr ""
 
 #: languages/seedprod-lite.php:8061
-msgid "Chinese"
+msgid "Write a page title for "
 msgstr ""
 
 #: languages/seedprod-lite.php:8064
-msgid "Swahili"
+msgid "Suggest a 5 word headline for "
 msgstr ""
 
 #: languages/seedprod-lite.php:8067
-msgid "Bulgarian"
+msgid "Write an interesting title for "
 msgstr ""
 
 #: languages/seedprod-lite.php:8070
-msgid "Croatian"
+msgid "Write a section header for"
 msgstr ""
 
 #: languages/seedprod-lite.php:8073
-msgid "Serbian"
+msgid " ... "
 msgstr ""
 
 #: languages/seedprod-lite.php:8076
-msgid "Slovak"
+msgid "Create a list for "
 msgstr ""
 
 #: languages/seedprod-lite.php:8079
-msgid "Slovenian"
+msgid "Write about us section for "
 msgstr ""
 
 #: languages/seedprod-lite.php:8082
-msgid "Estonian"
+msgid "Write a product description for"
 msgstr ""
 
 #: languages/seedprod-lite.php:8085
-msgid "Latvian"
+msgid "Write a short content for "
 msgstr ""
 
 #: languages/seedprod-lite.php:8088
-msgid "Lithuanian"
+msgid "Write 50 words content for "
 msgstr ""
 
 #: languages/seedprod-lite.php:8091
-msgid "Tamil"
+msgid "English"
 msgstr ""
 
 #: languages/seedprod-lite.php:8094
-msgid "Punjabi"
+msgid "Chinese"
 msgstr ""
 
 #: languages/seedprod-lite.php:8097
-msgid "Gujarati"
+msgid "Swahili"
 msgstr ""
 
 #: languages/seedprod-lite.php:8100
-msgid "Telugu"
+msgid "Bulgarian"
 msgstr ""
 
 #: languages/seedprod-lite.php:8103
-msgid "Marathi"
+msgid "Croatian"
 msgstr ""
 
 #: languages/seedprod-lite.php:8106
-msgid "Kannada"
+msgid "Serbian"
 msgstr ""
 
 #: languages/seedprod-lite.php:8109
-msgid "Malayalam"
+msgid "Slovak"
 msgstr ""
 
 #: languages/seedprod-lite.php:8112
-msgid "Nepali"
+msgid "Slovenian"
 msgstr ""
 
 #: languages/seedprod-lite.php:8115
-msgid "Georgian"
+msgid "Estonian"
 msgstr ""
 
 #: languages/seedprod-lite.php:8118
-msgid "Armenian"
+msgid "Latvian"
 msgstr ""
 
 #: languages/seedprod-lite.php:8121
-msgid "Azerbaijani"
+msgid "Lithuanian"
 msgstr ""
 
 #: languages/seedprod-lite.php:8124
-msgid "Kazakh"
+msgid "Tamil"
 msgstr ""
 
 #: languages/seedprod-lite.php:8127
-msgid "Uzbek"
+msgid "Punjabi"
 msgstr ""
 
 #: languages/seedprod-lite.php:8130
-msgid "Turkmen"
+msgid "Gujarati"
 msgstr ""
 
 #: languages/seedprod-lite.php:8133
-msgid "Kyrgyz"
+msgid "Telugu"
 msgstr ""
 
 #: languages/seedprod-lite.php:8136
-msgid "Tajik"
+msgid "Marathi"
 msgstr ""
 
 #: languages/seedprod-lite.php:8139
-msgid "Professional"
+msgid "Kannada"
 msgstr ""
 
 #: languages/seedprod-lite.php:8142
-msgid "Friendly"
+msgid "Malayalam"
 msgstr ""
 
 #: languages/seedprod-lite.php:8145
-msgid "Funny"
+msgid "Nepali"
 msgstr ""
 
 #: languages/seedprod-lite.php:8148
-msgid "Serious"
+msgid "Georgian"
 msgstr ""
 
 #: languages/seedprod-lite.php:8151
-msgid "Excited"
+msgid "Armenian"
 msgstr ""
 
 #: languages/seedprod-lite.php:8154
-msgid "Casual"
+msgid "Azerbaijani"
 msgstr ""
 
 #: languages/seedprod-lite.php:8157
-msgid "Formal"
+msgid "Kazakh"
 msgstr ""
 
 #: languages/seedprod-lite.php:8160
-msgid "Analytical"
+msgid "Uzbek"
 msgstr ""
 
 #: languages/seedprod-lite.php:8163
-msgid "Instructional"
+msgid "Turkmen"
 msgstr ""
 
 #: languages/seedprod-lite.php:8166
-msgid "Sympathetic"
+msgid "Kyrgyz"
 msgstr ""
 
 #: languages/seedprod-lite.php:8169
-msgid "Enthusiastic"
+msgid "Tajik"
 msgstr ""
 
 #: languages/seedprod-lite.php:8172
-msgid "Persuasive"
+msgid "Professional"
 msgstr ""
 
 #: languages/seedprod-lite.php:8175
-msgid "Optimistic"
+msgid "Friendly"
 msgstr ""
 
 #: languages/seedprod-lite.php:8178
-msgid "Respectful"
+msgid "Funny"
 msgstr ""
 
 #: languages/seedprod-lite.php:8181
-msgid "Polite"
+msgid "Serious"
 msgstr ""
 
 #: languages/seedprod-lite.php:8184
-msgid "Sincere"
+msgid "Excited"
 msgstr ""
 
 #: languages/seedprod-lite.php:8187
-msgid "Encouraging"
+msgid "Casual"
 msgstr ""
 
 #: languages/seedprod-lite.php:8190
+msgid "Formal"
+msgstr ""
+
+#: languages/seedprod-lite.php:8193
+msgid "Analytical"
+msgstr ""
+
+#: languages/seedprod-lite.php:8196
+msgid "Instructional"
+msgstr ""
+
+#: languages/seedprod-lite.php:8199
+msgid "Sympathetic"
+msgstr ""
+
+#: languages/seedprod-lite.php:8202
+msgid "Enthusiastic"
+msgstr ""
+
+#: languages/seedprod-lite.php:8205
+msgid "Persuasive"
+msgstr ""
+
+#: languages/seedprod-lite.php:8208
+msgid "Optimistic"
+msgstr ""
+
+#: languages/seedprod-lite.php:8211
+msgid "Respectful"
+msgstr ""
+
+#: languages/seedprod-lite.php:8214
+msgid "Polite"
+msgstr ""
+
+#: languages/seedprod-lite.php:8217
+msgid "Sincere"
+msgstr ""
+
+#: languages/seedprod-lite.php:8220
+msgid "Encouraging"
+msgstr ""
+
+#: languages/seedprod-lite.php:8223
 msgid "Calm"
 msgstr ""
 
-#: languages/seedprod-lite.php:8194
+#: languages/seedprod-lite.php:8227
 msgid "Direct"
 msgstr ""
 
-#: languages/seedprod-lite.php:8197
+#: languages/seedprod-lite.php:8230
 msgid "Confident"
 msgstr ""
 
-#: languages/seedprod-lite.php:8200
+#: languages/seedprod-lite.php:8233
 msgid "Helpful"
 msgstr ""
 
-#: languages/seedprod-lite.php:8203
+#: languages/seedprod-lite.php:8236
 msgid "Informative"
 msgstr ""
 
-#: languages/seedprod-lite.php:8206
+#: languages/seedprod-lite.php:8239
 msgid "Patient"
 msgstr ""
 
-#: languages/seedprod-lite.php:8209
+#: languages/seedprod-lite.php:8242
 msgid "Conversational"
 msgstr ""
 
-#: languages/seedprod-lite.php:8212
+#: languages/seedprod-lite.php:8245
 msgid "Empathetic"
 msgstr ""
 
-#: languages/seedprod-lite.php:8215
+#: languages/seedprod-lite.php:8248
 msgid "Concise"
 msgstr ""
 
-#: languages/seedprod-lite.php:8218
+#: languages/seedprod-lite.php:8251
 msgid "Courteous"
 msgstr ""
 
-#: languages/seedprod-lite.php:8221
+#: languages/seedprod-lite.php:8254
 msgid "Thoughtful"
 msgstr ""
 
-#: languages/seedprod-lite.php:8224
+#: languages/seedprod-lite.php:8257
 msgid "Inspirational"
 msgstr ""
 
-#: languages/seedprod-lite.php:8227
+#: languages/seedprod-lite.php:8260
 msgid "An Internal Server error occurred. Please try again later."
 msgstr ""
 
-#: languages/seedprod-lite.php:8230
+#: languages/seedprod-lite.php:8263
 msgid "An unexpected error occurred. Please try again later."
 msgstr ""
 
-#: languages/seedprod-lite.php:8233
+#: languages/seedprod-lite.php:8266
 msgid "Your Patience is Appreciated! Expected wait: 45 seconds"
 msgstr ""
 
-#: languages/seedprod-lite.php:8236
-msgid "Active Text Color"
-msgstr ""
-
-#: languages/seedprod-lite.php:8239
-msgid "URL Link"
-msgstr ""
-
-#: languages/seedprod-lite.php:8242
-msgid "Mobile Menu"
-msgstr ""
-
-#: languages/seedprod-lite.php:8245
-msgid "On"
-msgstr ""
-
-#: languages/seedprod-lite.php:8248
-msgid "Off"
-msgstr ""
-
-#: languages/seedprod-lite.php:8251
-msgid "Hover Text Color"
-msgstr ""
-
-#: languages/seedprod-lite.php:8254
-msgid "Menu Type"
-msgstr ""
-
-#: languages/seedprod-lite.php:8257
-msgid "WordPress Menu"
-msgstr ""
-
-#: languages/seedprod-lite.php:8260
-msgid "Sub Menu Background Color"
-msgstr ""
-
-#: languages/seedprod-lite.php:8263
-msgid "Sub Menu Border Radius"
-msgstr ""
-
-#: languages/seedprod-lite.php:8266
-msgid "Sub Menu Line Height"
-msgstr ""
-
 #: languages/seedprod-lite.php:8269
-msgid "Sub Menu Border Width"
+msgid "Build whole pages with Claude or ChatGPT."
 msgstr ""
 
 #: languages/seedprod-lite.php:8272
-msgid "Sub Menu Border Color"
+msgid "Try WPVibe"
 msgstr ""
 
 #: languages/seedprod-lite.php:8275
-msgid "Sub Menu Text Color"
+msgid "Build the rest of this page with WPVibe"
 msgstr ""
 
 #: languages/seedprod-lite.php:8278
-msgid "Sub Menu Hover Color"
+msgid "Active Text Color"
 msgstr ""
 
 #: languages/seedprod-lite.php:8281
-msgid "Sub Menu"
+msgid "URL Link"
 msgstr ""
 
 #: languages/seedprod-lite.php:8284
-msgid "Sub Menu Shadow"
+msgid "Mobile Menu"
 msgstr ""
 
 #: languages/seedprod-lite.php:8287
-msgid "Menus"
+msgid "On"
 msgstr ""
 
 #: languages/seedprod-lite.php:8290
-msgid "Menus Screen"
+msgid "Off"
 msgstr ""
 
 #: languages/seedprod-lite.php:8293
-msgid "to manage your menus"
+msgid "Hover Text Color"
 msgstr ""
 
 #: languages/seedprod-lite.php:8296
-msgid "There are no menus in your site."
+msgid "Menu Type"
 msgstr ""
 
 #: languages/seedprod-lite.php:8299
-msgid "There are no navigation menus in your site."
+msgid "WordPress Menu"
 msgstr ""
 
-#: languages/seedprod-lite.php:8304
-msgid "Select a MyPayKit Form"
+#: languages/seedprod-lite.php:8302
+msgid "Sub Menu Background Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:8307
-msgid "Need to make changes?"
+#: languages/seedprod-lite.php:8305
+msgid "Sub Menu Border Radius"
 msgstr ""
 
-#: languages/seedprod-lite.php:8310
-msgid "Click here to edit the selected payment form."
+#: languages/seedprod-lite.php:8308
+msgid "Sub Menu Line Height"
 msgstr ""
 
-#: languages/seedprod-lite.php:8313
-msgid "+ New Payment Form"
+#: languages/seedprod-lite.php:8311
+msgid "Sub Menu Border Width"
+msgstr ""
+
+#: languages/seedprod-lite.php:8314
+msgid "Sub Menu Border Color"
+msgstr ""
+
+#: languages/seedprod-lite.php:8317
+msgid "Sub Menu Text Color"
 msgstr ""
 
 #: languages/seedprod-lite.php:8320
-msgid "Hide"
+msgid "Sub Menu Hover Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:8325
-msgid "Form Name"
+#: languages/seedprod-lite.php:8323
+msgid "Sub Menu"
 msgstr ""
 
-#: languages/seedprod-lite.php:8330
-msgid "Form Description"
+#: languages/seedprod-lite.php:8326
+msgid "Sub Menu Shadow"
+msgstr ""
+
+#: languages/seedprod-lite.php:8329
+msgid "Menus"
+msgstr ""
+
+#: languages/seedprod-lite.php:8332
+msgid "Menus Screen"
 msgstr ""
 
 #: languages/seedprod-lite.php:8335
-msgid "Display Options"
+msgid "to manage your menus"
 msgstr ""
 
 #: languages/seedprod-lite.php:8338
-msgid "Install MyPayKit Plugin:"
+msgid "There are no menus in your site."
 msgstr ""
 
 #: languages/seedprod-lite.php:8341
-msgid "Install MyPayKit"
+msgid "There are no navigation menus in your site."
 msgstr ""
 
-#: languages/seedprod-lite.php:8344
-msgid "Activate MyPayKit"
+#: languages/seedprod-lite.php:8346
+msgid "Select a MyPayKit Form"
 msgstr ""
 
-#: languages/seedprod-lite.php:8350
-msgid "You can use MyPayKit to build payment forms in minutes and collect payments."
+#: languages/seedprod-lite.php:8349
+msgid "Need to make changes?"
 msgstr ""
 
-#: languages/seedprod-lite.php:8353
-msgid "default header"
+#: languages/seedprod-lite.php:8352
+msgid "Click here to edit the selected payment form."
 msgstr ""
 
-#: languages/seedprod-lite.php:8356
-msgid "default body"
-msgstr ""
-
-#: languages/seedprod-lite.php:8359
-msgid "Hide on Empty"
+#: languages/seedprod-lite.php:8355
+msgid "+ New Payment Form"
 msgstr ""
 
 #: languages/seedprod-lite.php:8362
-msgid "Show Subtotal"
+msgid "Hide"
 msgstr ""
 
-#: languages/seedprod-lite.php:8365
-msgid "Badge Color"
+#: languages/seedprod-lite.php:8367
+msgid "Form Name"
 msgstr ""
 
-#: languages/seedprod-lite.php:8368
-msgid "Badge Text Color"
-msgstr ""
-
-#: languages/seedprod-lite.php:8371
-msgid "Menu Cart Preview Not Available"
-msgstr ""
-
-#: languages/seedprod-lite.php:8374
-msgid "Margin"
+#: languages/seedprod-lite.php:8372
+msgid "Form Description"
 msgstr ""
 
 #: languages/seedprod-lite.php:8377
-msgid "auto"
+msgid "Display Options"
 msgstr ""
 
 #: languages/seedprod-lite.php:8380
-msgid "Label for User field"
+msgid "Install MyPayKit Plugin:"
 msgstr ""
 
 #: languages/seedprod-lite.php:8383
-msgid "Placeholder for User field"
+msgid "Install MyPayKit"
 msgstr ""
 
 #: languages/seedprod-lite.php:8386
-msgid "Label for Password field"
-msgstr ""
-
-#: languages/seedprod-lite.php:8389
-msgid "Placeholder for Password field"
+msgid "Activate MyPayKit"
 msgstr ""
 
 #: languages/seedprod-lite.php:8392
-msgid "Label Text Color"
+msgid "You can use MyPayKit to build payment forms in minutes and collect payments."
 msgstr ""
 
 #: languages/seedprod-lite.php:8395
-msgid "Button Background Color"
+msgid "default header"
 msgstr ""
 
 #: languages/seedprod-lite.php:8398
-msgid "Field Size"
+msgid "default body"
 msgstr ""
 
 #: languages/seedprod-lite.php:8401
-msgid "Label Spacing"
+msgid "Hide on Empty"
 msgstr ""
 
 #: languages/seedprod-lite.php:8404
-msgid "Remember User Label"
+msgid "Show Subtotal"
 msgstr ""
 
 #: languages/seedprod-lite.php:8407
-msgid "Lost Password Link Text"
+msgid "Badge Color"
 msgstr ""
 
 #: languages/seedprod-lite.php:8410
-msgid "Label Font Weight"
+msgid "Badge Text Color"
 msgstr ""
 
 #: languages/seedprod-lite.php:8413
-msgid "Field Font"
+msgid "Menu Cart Preview Not Available"
 msgstr ""
 
 #: languages/seedprod-lite.php:8416
-msgid "Field Font Weight"
+msgid "Margin"
 msgstr ""
 
 #: languages/seedprod-lite.php:8419
-msgid "Button Font Weight"
+msgid "auto"
 msgstr ""
 
 #: languages/seedprod-lite.php:8422
+msgid "Label for User field"
+msgstr ""
+
+#: languages/seedprod-lite.php:8425
+msgid "Placeholder for User field"
+msgstr ""
+
+#: languages/seedprod-lite.php:8428
+msgid "Label for Password field"
+msgstr ""
+
+#: languages/seedprod-lite.php:8431
+msgid "Placeholder for Password field"
+msgstr ""
+
+#: languages/seedprod-lite.php:8434
+msgid "Label Text Color"
+msgstr ""
+
+#: languages/seedprod-lite.php:8437
+msgid "Button Background Color"
+msgstr ""
+
+#: languages/seedprod-lite.php:8440
+msgid "Field Size"
+msgstr ""
+
+#: languages/seedprod-lite.php:8443
+msgid "Label Spacing"
+msgstr ""
+
+#: languages/seedprod-lite.php:8446
+msgid "Remember User Label"
+msgstr ""
+
+#: languages/seedprod-lite.php:8449
+msgid "Lost Password Link Text"
+msgstr ""
+
+#: languages/seedprod-lite.php:8452
+msgid "Label Font Weight"
+msgstr ""
+
+#: languages/seedprod-lite.php:8455
+msgid "Field Font"
+msgstr ""
+
+#: languages/seedprod-lite.php:8458
+msgid "Field Font Weight"
+msgstr ""
+
+#: languages/seedprod-lite.php:8461
+msgid "Button Font Weight"
+msgstr ""
+
+#: languages/seedprod-lite.php:8464
 msgid "Logged In Text"
 msgstr ""
 
-#: languages/seedprod-lite.php:8427
+#: languages/seedprod-lite.php:8469
 msgid "Field Width"
 msgstr ""
 
-#: languages/seedprod-lite.php:8430
+#: languages/seedprod-lite.php:8472
 msgid "Label Text Size"
 msgstr ""
 
-#: languages/seedprod-lite.php:8433
+#: languages/seedprod-lite.php:8475
 msgid "Username or Email Address"
 msgstr ""
 
-#: languages/seedprod-lite.php:8436
+#: languages/seedprod-lite.php:8478
 msgid "Get New Password"
 msgstr ""
 
-#: languages/seedprod-lite.php:8439
+#: languages/seedprod-lite.php:8481
 msgid "New password"
 msgstr ""
 
-#: languages/seedprod-lite.php:8442
+#: languages/seedprod-lite.php:8484
 msgid "Hide password"
 msgstr ""
 
-#: languages/seedprod-lite.php:8445
+#: languages/seedprod-lite.php:8487
 msgid "Strength indicator"
 msgstr ""
 
-#: languages/seedprod-lite.php:8448
+#: languages/seedprod-lite.php:8490
 msgid "Confirm use of weak password"
 msgstr ""
 
-#: languages/seedprod-lite.php:8451
+#: languages/seedprod-lite.php:8493
 msgid "Confirm new password"
 msgstr ""
 
-#: languages/seedprod-lite.php:8454
+#: languages/seedprod-lite.php:8496
 msgid "Reset Password"
 msgstr ""
 
-#: languages/seedprod-lite.php:8457
+#: languages/seedprod-lite.php:8499
 msgid "Back to Log In"
 msgstr ""
 
-#: languages/seedprod-lite.php:8460
+#: languages/seedprod-lite.php:8502
 msgid "Upgrade to get the"
 msgstr ""
 
-#: languages/seedprod-lite.php:8463
+#: languages/seedprod-lite.php:8505
 msgid "is not available on your plan.<br>Please upgrade your license to unlock this feature."
 msgstr ""
 
-#: languages/seedprod-lite.php:8466
+#: languages/seedprod-lite.php:8508
 msgid "Upgrade Your SeedProd License"
 msgstr ""
 
-#: languages/seedprod-lite.php:8469
+#: languages/seedprod-lite.php:8511
 msgid "More Premium Blocks"
 msgstr ""
 
-#: languages/seedprod-lite.php:8472
+#: languages/seedprod-lite.php:8514
 msgid "Capture Emails and Leads"
 msgstr ""
 
-#: languages/seedprod-lite.php:8475
+#: languages/seedprod-lite.php:8517
 msgid "Marketing & CRM Integrations"
 msgstr ""
 
-#: languages/seedprod-lite.php:8478
+#: languages/seedprod-lite.php:8520
 msgid "Maintenance Access Controls"
 msgstr ""
 
-#: languages/seedprod-lite.php:8481
+#: languages/seedprod-lite.php:8523
 msgid "Growing Library of Templates"
 msgstr ""
 
-#: languages/seedprod-lite.php:8484
+#: languages/seedprod-lite.php:8526
 msgid "Smart Sections"
 msgstr ""
 
-#: languages/seedprod-lite.php:8487
+#: languages/seedprod-lite.php:8529
 msgid "More Design Controls"
 msgstr ""
 
-#: languages/seedprod-lite.php:8490
+#: languages/seedprod-lite.php:8532
 msgid "Coming Soon Access Controls"
 msgstr ""
 
-#: languages/seedprod-lite.php:8493
+#: languages/seedprod-lite.php:8535
 msgid "Templates are a PRO Feature"
 msgstr ""
 
-#: languages/seedprod-lite.php:8496
+#: languages/seedprod-lite.php:8538
 msgid "Not all Templates are not available on your plan. Please upgrade to the PRO version to unlock all these awesome features."
 msgstr ""
 
-#: languages/seedprod-lite.php:8499
+#: languages/seedprod-lite.php:8541
 msgid "Start Collecting Emails with SeedProd Lite"
 msgstr ""
 
-#: languages/seedprod-lite.php:8502
+#: languages/seedprod-lite.php:8544
 msgid "Use our Optin Form Block to start collecting emails from your visitors. All collected emails will show up on this page. Integrate with any of the Email Service Providers below."
 msgstr ""
 
-#: languages/seedprod-lite.php:8505
+#: languages/seedprod-lite.php:8547
 msgid "is a PRO Feature"
 msgstr ""
 
-#: languages/seedprod-lite.php:8508
+#: languages/seedprod-lite.php:8550
 msgid "is not available on your plan. Please upgrade to the PRO version to unlock all these awesome features."
 msgstr ""
 
-#: languages/seedprod-lite.php:8511
+#: languages/seedprod-lite.php:8553
 msgid "Loading"
 msgstr ""
 
-#: languages/seedprod-lite.php:8516
+#: languages/seedprod-lite.php:8558
 msgid "Select bulk action"
 msgstr ""
 
-#: languages/seedprod-lite.php:8525
+#: languages/seedprod-lite.php:8567
 msgid "No items found."
 msgstr ""
 
-#: languages/seedprod-lite.php:8528
+#: languages/seedprod-lite.php:8570
 msgid "Link Type"
 msgstr ""
 
-#: languages/seedprod-lite.php:8531
+#: languages/seedprod-lite.php:8573
 msgid "Media - Lightbox"
 msgstr ""
 
-#: languages/seedprod-lite.php:8535
+#: languages/seedprod-lite.php:8577
 msgid "Object Fit"
 msgstr ""
 
-#: languages/seedprod-lite.php:8539
+#: languages/seedprod-lite.php:8581
 msgid "Fill"
 msgstr ""
 
-#: languages/seedprod-lite.php:8544
+#: languages/seedprod-lite.php:8586
 msgid "Cover"
 msgstr ""
 
-#: languages/seedprod-lite.php:8549
+#: languages/seedprod-lite.php:8591
 msgid "Contain"
 msgstr ""
 
-#: languages/seedprod-lite.php:8552
+#: languages/seedprod-lite.php:8594
 msgid "Border Radius Unit"
 msgstr ""
 
-#: languages/seedprod-lite.php:8555
+#: languages/seedprod-lite.php:8597
 msgid "Rotate Image"
 msgstr ""
 
-#: languages/seedprod-lite.php:8559
+#: languages/seedprod-lite.php:8601
 msgid "Choose New Image"
 msgstr ""
 
-#: languages/seedprod-lite.php:8562
+#: languages/seedprod-lite.php:8604
 msgid "Add Gallery Images"
 msgstr ""
 
-#: languages/seedprod-lite.php:8566
+#: languages/seedprod-lite.php:8608
 msgid "Own Image"
 msgstr ""
 
-#: languages/seedprod-lite.php:8570
+#: languages/seedprod-lite.php:8612
 msgid "Stock Images Library"
 msgstr ""
 
-#: languages/seedprod-lite.php:8574
+#: languages/seedprod-lite.php:8616
 msgid "Use a"
 msgstr ""
 
-#: languages/seedprod-lite.php:8578
+#: languages/seedprod-lite.php:8620
 msgid "Stock Image"
 msgstr ""
 
-#: languages/seedprod-lite.php:8582
+#: languages/seedprod-lite.php:8624
 msgid "Search images..."
 msgstr ""
 
-#: languages/seedprod-lite.php:8585
+#: languages/seedprod-lite.php:8627
 msgid "Insert Media"
 msgstr ""
 
-#: languages/seedprod-lite.php:8588
+#: languages/seedprod-lite.php:8630
 msgid "Use Your"
 msgstr ""
 
-#: languages/seedprod-lite.php:8591
+#: languages/seedprod-lite.php:8633
 msgid "Select Image"
 msgstr ""
 
-#: languages/seedprod-lite.php:8594
+#: languages/seedprod-lite.php:8636
 msgid "Banner Header Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:8597
+#: languages/seedprod-lite.php:8639
 msgid "Banner Subheader Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:8600
+#: languages/seedprod-lite.php:8642
 msgid "Add Images"
 msgstr ""
 
-#: languages/seedprod-lite.php:8603
+#: languages/seedprod-lite.php:8645
 msgid "Carousel Images"
 msgstr ""
 
-#: languages/seedprod-lite.php:8606
+#: languages/seedprod-lite.php:8648
 msgid "Show Caption"
 msgstr ""
 
-#: languages/seedprod-lite.php:8609
+#: languages/seedprod-lite.php:8651
 msgid "Show Slider Navigation"
 msgstr ""
 
-#: languages/seedprod-lite.php:8612
+#: languages/seedprod-lite.php:8654
 msgid "Caption Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:8615
+#: languages/seedprod-lite.php:8657
 msgid "Banner Header Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:8618
+#: languages/seedprod-lite.php:8660
 msgid "Banner Subheader Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:8621
+#: languages/seedprod-lite.php:8663
 msgid "Banner Button Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:8624
+#: languages/seedprod-lite.php:8666
 msgid "Show Button"
 msgstr ""
 
-#: languages/seedprod-lite.php:8627
+#: languages/seedprod-lite.php:8669
 msgid "Sub Header"
 msgstr ""
 
-#: languages/seedprod-lite.php:8630
+#: languages/seedprod-lite.php:8672
 msgid "Button Link"
 msgstr ""
 
-#: languages/seedprod-lite.php:8633
+#: languages/seedprod-lite.php:8675
 msgid "Show Header Text"
 msgstr ""
 
-#: languages/seedprod-lite.php:8636
+#: languages/seedprod-lite.php:8678
 msgid "Header Tag"
 msgstr ""
 
-#: languages/seedprod-lite.php:8642
+#: languages/seedprod-lite.php:8684
 msgid "h1"
 msgstr ""
 
-#: languages/seedprod-lite.php:8648
+#: languages/seedprod-lite.php:8690
 msgid "h2"
 msgstr ""
 
-#: languages/seedprod-lite.php:8654
+#: languages/seedprod-lite.php:8696
 msgid "h3"
 msgstr ""
 
-#: languages/seedprod-lite.php:8660
+#: languages/seedprod-lite.php:8702
 msgid "h4"
 msgstr ""
 
-#: languages/seedprod-lite.php:8663
+#: languages/seedprod-lite.php:8705
 msgid "h5"
 msgstr ""
 
-#: languages/seedprod-lite.php:8666
+#: languages/seedprod-lite.php:8708
 msgid "h6"
 msgstr ""
 
-#: languages/seedprod-lite.php:8669
+#: languages/seedprod-lite.php:8711
 msgid "Carousel Banner Settings"
 msgstr ""
 
-#: languages/seedprod-lite.php:8672
+#: languages/seedprod-lite.php:8714
 msgid "Vertical Position"
 msgstr ""
 
-#: languages/seedprod-lite.php:8675
+#: languages/seedprod-lite.php:8717
 msgid "Horizontal Position"
 msgstr ""
 
-#: languages/seedprod-lite.php:8678
+#: languages/seedprod-lite.php:8720
 msgid "Banner Button Radius"
 msgstr ""
 
-#: languages/seedprod-lite.php:8681
+#: languages/seedprod-lite.php:8723
 msgid "Banner Button Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:8684
+#: languages/seedprod-lite.php:8726
 msgid "Header Text Align"
 msgstr ""
 
-#: languages/seedprod-lite.php:8687
+#: languages/seedprod-lite.php:8729
 msgid "Subheader Text Align"
 msgstr ""
 
-#: languages/seedprod-lite.php:8690
+#: languages/seedprod-lite.php:8732
 msgid "Carousel Button Align"
 msgstr ""
 
-#: languages/seedprod-lite.php:8693
+#: languages/seedprod-lite.php:8735
 msgid "Header Animation Effects"
 msgstr ""
 
-#: languages/seedprod-lite.php:8696
+#: languages/seedprod-lite.php:8738
 msgid "Sub Header Animation Effects"
 msgstr ""
 
-#: languages/seedprod-lite.php:8699
+#: languages/seedprod-lite.php:8741
 msgid "Button Animation Effects"
 msgstr ""
 
-#: languages/seedprod-lite.php:8702
+#: languages/seedprod-lite.php:8744
 msgid "Image Overlay Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:8705
+#: languages/seedprod-lite.php:8747
 msgid "Image Overlay Opacity"
 msgstr ""
 
-#: languages/seedprod-lite.php:8708
+#: languages/seedprod-lite.php:8750
 msgid "All Icons"
 msgstr ""
 
-#: languages/seedprod-lite.php:8711
+#: languages/seedprod-lite.php:8753
 msgid "Font Awesome"
 msgstr ""
 
-#: languages/seedprod-lite.php:8714
+#: languages/seedprod-lite.php:8756
 msgid "Search icons..."
 msgstr ""
 
-#: languages/seedprod-lite.php:8717
+#: languages/seedprod-lite.php:8759
 msgid "Icon Library"
 msgstr ""
 
-#: languages/seedprod-lite.php:8720
+#: languages/seedprod-lite.php:8762
 msgid "Icon Gap"
 msgstr ""
 
-#: languages/seedprod-lite.php:8726
+#: languages/seedprod-lite.php:8768
 msgid "Header Text"
 msgstr ""
 
-#: languages/seedprod-lite.php:8735
+#: languages/seedprod-lite.php:8777
 msgid "Level"
 msgstr ""
 
-#: languages/seedprod-lite.php:8741
+#: languages/seedprod-lite.php:8783
 msgid "Align"
 msgstr ""
 
-#: languages/seedprod-lite.php:8744
+#: languages/seedprod-lite.php:8786
 msgid "Select an Icon"
 msgstr ""
 
-#: languages/seedprod-lite.php:8747
+#: languages/seedprod-lite.php:8789
 msgid "Tooltip Content"
 msgstr ""
 
-#: languages/seedprod-lite.php:8750
+#: languages/seedprod-lite.php:8792
 msgid "Add Hotspot"
 msgstr ""
 
-#: languages/seedprod-lite.php:8756
+#: languages/seedprod-lite.php:8798
 msgid "Max Width"
 msgstr ""
 
-#: languages/seedprod-lite.php:8759
+#: languages/seedprod-lite.php:8801
 msgid "Custom Icon Size"
 msgstr ""
 
-#: languages/seedprod-lite.php:8762
+#: languages/seedprod-lite.php:8804
 msgid "Min Width"
 msgstr ""
 
-#: languages/seedprod-lite.php:8765
+#: languages/seedprod-lite.php:8807
 msgid "Text Wrap"
 msgstr ""
 
-#: languages/seedprod-lite.php:8768
+#: languages/seedprod-lite.php:8810
 msgid "Tooltip"
 msgstr ""
 
-#: languages/seedprod-lite.php:8771
+#: languages/seedprod-lite.php:8813
 msgid "Trigger"
 msgstr ""
 
-#: languages/seedprod-lite.php:8774
+#: languages/seedprod-lite.php:8816
 msgid "Click"
 msgstr ""
 
-#: languages/seedprod-lite.php:8778
+#: languages/seedprod-lite.php:8820
 msgid "Animation"
 msgstr ""
 
-#: languages/seedprod-lite.php:8782
+#: languages/seedprod-lite.php:8824
 msgid "Fade"
 msgstr ""
 
-#: languages/seedprod-lite.php:8785
+#: languages/seedprod-lite.php:8827
 msgid "Grow"
 msgstr ""
 
-#: languages/seedprod-lite.php:8789
+#: languages/seedprod-lite.php:8831
 msgid "Swing"
 msgstr ""
 
-#: languages/seedprod-lite.php:8792
+#: languages/seedprod-lite.php:8834
 msgid "Slide"
 msgstr ""
 
-#: languages/seedprod-lite.php:8795
+#: languages/seedprod-lite.php:8837
 msgid "Duration"
 msgstr ""
 
-#: languages/seedprod-lite.php:8798
+#: languages/seedprod-lite.php:8840
 msgid "Fall"
 msgstr ""
 
-#: languages/seedprod-lite.php:8801
+#: languages/seedprod-lite.php:8843
 msgid "Icon Position"
 msgstr ""
 
-#: languages/seedprod-lite.php:8804
+#: languages/seedprod-lite.php:8846
 msgid "Soft Beat"
 msgstr ""
 
-#: languages/seedprod-lite.php:8807
+#: languages/seedprod-lite.php:8849
 msgid "Expand"
 msgstr ""
 
-#: languages/seedprod-lite.php:8810
+#: languages/seedprod-lite.php:8852
 msgid "Hotspot Animation"
 msgstr ""
 
-#: languages/seedprod-lite.php:8813
+#: languages/seedprod-lite.php:8855
 msgid "Show Arrow"
 msgstr ""
 
-#: languages/seedprod-lite.php:8817
+#: languages/seedprod-lite.php:8859
 msgid "Add Your Tooltip Text Here"
 msgstr ""
 
-#: languages/seedprod-lite.php:8828
+#: languages/seedprod-lite.php:8870
 msgid "Location"
 msgstr ""
 
-#: languages/seedprod-lite.php:8832
+#: languages/seedprod-lite.php:8874
 msgid "Zoom"
 msgstr ""
 
-#: languages/seedprod-lite.php:8835
+#: languages/seedprod-lite.php:8877
 msgid "Height (px)"
 msgstr ""
 
-#: languages/seedprod-lite.php:8838
+#: languages/seedprod-lite.php:8880
 msgid "Width (%)"
 msgstr ""
 
-#: languages/seedprod-lite.php:8843
+#: languages/seedprod-lite.php:8885
 msgid "Select a Giveaway"
 msgstr ""
 
-#: languages/seedprod-lite.php:8846
+#: languages/seedprod-lite.php:8888
 msgid "Need to make changes? Edit the selected giveaway."
 msgstr ""
 
-#: languages/seedprod-lite.php:8849
+#: languages/seedprod-lite.php:8891
 msgid "+ New Giveaway"
 msgstr ""
 
-#: languages/seedprod-lite.php:8852
+#: languages/seedprod-lite.php:8894
 msgid "Install Giveaway plugin:"
 msgstr ""
 
-#: languages/seedprod-lite.php:8855
+#: languages/seedprod-lite.php:8897
 msgid "Install RafflePress"
 msgstr ""
 
-#: languages/seedprod-lite.php:8858
+#: languages/seedprod-lite.php:8900
 msgid "Activate RafflePress"
 msgstr ""
 
-#: languages/seedprod-lite.php:8864
+#: languages/seedprod-lite.php:8906
 msgid "You can use RafflePress to build viral giveaways in minutes and explode your email list."
 msgstr ""
 
-#: languages/seedprod-lite.php:8867
+#: languages/seedprod-lite.php:8909
 msgid "Submit"
 msgstr ""
 
-#: languages/seedprod-lite.php:8870
+#: languages/seedprod-lite.php:8912
 msgid "Select a Font Weight"
 msgstr ""
 
-#: languages/seedprod-lite.php:8873
+#: languages/seedprod-lite.php:8915
 msgid "Normal 400"
 msgstr ""
 
-#: languages/seedprod-lite.php:8876
+#: languages/seedprod-lite.php:8918
 msgid "Bold 700"
 msgstr ""
 
-#: languages/seedprod-lite.php:8879
+#: languages/seedprod-lite.php:8921
 msgid "Standard Fonts"
 msgstr ""
 
-#: languages/seedprod-lite.php:8882
+#: languages/seedprod-lite.php:8924
 msgid "Google Fonts"
 msgstr ""
 
-#: languages/seedprod-lite.php:8885
+#: languages/seedprod-lite.php:8927
 msgid "Click to select an icon"
 msgstr ""
 
-#: languages/seedprod-lite.php:8888
+#: languages/seedprod-lite.php:8930
 msgid "Search icons"
 msgstr ""
 
-#: languages/seedprod-lite.php:8891
+#: languages/seedprod-lite.php:8933
 msgid "Change App Id"
 msgstr ""
 
-#: languages/seedprod-lite.php:8894
+#: languages/seedprod-lite.php:8936
 msgid "Small Header"
 msgstr ""
 
-#: languages/seedprod-lite.php:8897
+#: languages/seedprod-lite.php:8939
 msgid "Hide Cover Photo"
 msgstr ""
 
-#: languages/seedprod-lite.php:8900
+#: languages/seedprod-lite.php:8942
 msgid "Profile Photos"
 msgstr ""
 
-#: languages/seedprod-lite.php:8903
+#: languages/seedprod-lite.php:8945
 msgid "Hide CTA button"
 msgstr ""
 
-#: languages/seedprod-lite.php:8909
+#: languages/seedprod-lite.php:8951
 msgid "Facebook Setting"
 msgstr ""
 
-#: languages/seedprod-lite.php:8912
+#: languages/seedprod-lite.php:8954
 msgid "Timeline"
 msgstr ""
 
-#: languages/seedprod-lite.php:8915
+#: languages/seedprod-lite.php:8957
 msgid "Events"
 msgstr ""
 
-#: languages/seedprod-lite.php:8918
+#: languages/seedprod-lite.php:8960
 msgid "Messages"
 msgstr ""
 
-#: languages/seedprod-lite.php:8921
+#: languages/seedprod-lite.php:8963
 msgid "Share Button"
 msgstr ""
 
-#: languages/seedprod-lite.php:8925
+#: languages/seedprod-lite.php:8967
 msgid "Faces"
 msgstr ""
 
-#: languages/seedprod-lite.php:8928
+#: languages/seedprod-lite.php:8970
 msgid "Include full post"
 msgstr ""
 
-#: languages/seedprod-lite.php:8931
+#: languages/seedprod-lite.php:8973
 msgid "Allow Full Screen"
 msgstr ""
 
-#: languages/seedprod-lite.php:8934
+#: languages/seedprod-lite.php:8976
 msgid "Captions"
 msgstr ""
 
-#: languages/seedprod-lite.php:8937
+#: languages/seedprod-lite.php:8979
 msgid "Parent Comment"
 msgstr ""
 
-#: languages/seedprod-lite.php:8940
+#: languages/seedprod-lite.php:8982
 msgid "Post Link"
 msgstr ""
 
-#: languages/seedprod-lite.php:8943
+#: languages/seedprod-lite.php:8985
 msgid "Video Link"
 msgstr ""
 
-#: languages/seedprod-lite.php:8946
+#: languages/seedprod-lite.php:8988
 msgid "Comment Link"
 msgstr ""
 
-#: languages/seedprod-lite.php:8949
+#: languages/seedprod-lite.php:8991
 msgid "Comment"
 msgstr ""
 
-#: languages/seedprod-lite.php:8952
+#: languages/seedprod-lite.php:8994
 msgid "Lazy Loading"
 msgstr ""
 
-#: languages/seedprod-lite.php:8955
+#: languages/seedprod-lite.php:8997
 msgid "Social"
 msgstr ""
 
-#: languages/seedprod-lite.php:8958
+#: languages/seedprod-lite.php:9000
 msgid "Reverse Time"
 msgstr ""
 
-#: languages/seedprod-lite.php:8961
+#: languages/seedprod-lite.php:9003
 msgid "Number of Comments"
 msgstr ""
 
-#: languages/seedprod-lite.php:8964
+#: languages/seedprod-lite.php:9006
 msgid "Select Gallery"
 msgstr ""
 
-#: languages/seedprod-lite.php:8968
+#: languages/seedprod-lite.php:9010
 msgid "Select"
 msgstr ""
 
-#: languages/seedprod-lite.php:8971
+#: languages/seedprod-lite.php:9013
 msgid "+ New Gallery"
 msgstr ""
 
-#: languages/seedprod-lite.php:8974
+#: languages/seedprod-lite.php:9016
 msgid "Image Limit"
 msgstr ""
 
-#: languages/seedprod-lite.php:8980
+#: languages/seedprod-lite.php:9022
 msgid "Image Options"
 msgstr ""
 
-#: languages/seedprod-lite.php:8983
+#: languages/seedprod-lite.php:9025
 msgid "Install Envira Gallery plugin:"
 msgstr ""
 
-#: languages/seedprod-lite.php:8986
+#: languages/seedprod-lite.php:9028
 msgid "Install Envira"
 msgstr ""
 
-#: languages/seedprod-lite.php:8989
+#: languages/seedprod-lite.php:9031
 msgid "Activate Envira"
 msgstr ""
 
-#: languages/seedprod-lite.php:8992
+#: languages/seedprod-lite.php:9034
 msgid "Select a gallery"
 msgstr ""
 
-#: languages/seedprod-lite.php:8995
+#: languages/seedprod-lite.php:9037
 msgid "You can use your Envira gallery from this block."
 msgstr ""
 
-#: languages/seedprod-lite.php:8998
+#: languages/seedprod-lite.php:9040
 msgid "If orderby is set to random, pagination will be disabled to prevent subsequent pages from showing already-displayed products."
 msgstr ""
 
-#: languages/seedprod-lite.php:9001
+#: languages/seedprod-lite.php:9043
 msgid "Number"
 msgstr ""
 
-#: languages/seedprod-lite.php:9004
+#: languages/seedprod-lite.php:9046
 msgid "Post Date(Default)"
 msgstr ""
 
-#: languages/seedprod-lite.php:9007
+#: languages/seedprod-lite.php:9049
 msgid "Current Page Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9010
+#: languages/seedprod-lite.php:9052
 msgid "Relation"
 msgstr ""
 
-#: languages/seedprod-lite.php:9013
+#: languages/seedprod-lite.php:9055
 msgid "- Select Relation -"
 msgstr ""
 
-#: languages/seedprod-lite.php:9016
+#: languages/seedprod-lite.php:9058
 msgid "OR"
 msgstr ""
 
-#: languages/seedprod-lite.php:9019
+#: languages/seedprod-lite.php:9061
 msgid "AND"
 msgstr ""
 
-#: languages/seedprod-lite.php:9022
+#: languages/seedprod-lite.php:9064
 msgid "Specify whether the downloads displayed have to be in ALL the categories/tags provided, or just in at least one."
 msgstr ""
 
-#: languages/seedprod-lite.php:9027
+#: languages/seedprod-lite.php:9069
 msgid "Show Price"
 msgstr ""
 
-#: languages/seedprod-lite.php:9030
+#: languages/seedprod-lite.php:9072
 msgid "Show Full Content"
 msgstr ""
 
-#: languages/seedprod-lite.php:9033
+#: languages/seedprod-lite.php:9075
 msgid "Show Buy Button"
 msgstr ""
 
-#: languages/seedprod-lite.php:9036
+#: languages/seedprod-lite.php:9078
 msgid "Show Thumbnails"
 msgstr ""
 
-#: languages/seedprod-lite.php:9039
+#: languages/seedprod-lite.php:9081
 msgid "Downloads Preview Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:9042
+#: languages/seedprod-lite.php:9084
 msgid "EDD Download Title Preview Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:9045
+#: languages/seedprod-lite.php:9087
 msgid "Download Price Preview Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:9048
+#: languages/seedprod-lite.php:9090
 msgid "Download Instructions Preview Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:9051
+#: languages/seedprod-lite.php:9093
 msgid "EDD Download Featured Image Preview Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:9054
+#: languages/seedprod-lite.php:9096
 msgid "Download Excerpt Preview Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:9057
+#: languages/seedprod-lite.php:9099
 msgid "Download Content Preview Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:9060
+#: languages/seedprod-lite.php:9102
 msgid "Total Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9063
+#: languages/seedprod-lite.php:9105
 msgid "Cart Item Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9066
+#: languages/seedprod-lite.php:9108
 msgid "Cart Links Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9069
+#: languages/seedprod-lite.php:9111
 msgid "Payments Border Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9072
+#: languages/seedprod-lite.php:9114
 msgid "Payments Border Radius"
 msgstr ""
 
-#: languages/seedprod-lite.php:9075
+#: languages/seedprod-lite.php:9117
 msgid "Item Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:9079
+#: languages/seedprod-lite.php:9121
 msgid "Total Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:9082
+#: languages/seedprod-lite.php:9124
 msgid "Payments Border Width"
 msgstr ""
 
-#: languages/seedprod-lite.php:9085
+#: languages/seedprod-lite.php:9127
 msgid "Download Checkout Preview Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:9088
+#: languages/seedprod-lite.php:9130
 msgid "Product Text Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9091
+#: languages/seedprod-lite.php:9133
 msgid "Price Text Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9094
+#: languages/seedprod-lite.php:9136
 msgid "Total Text Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9097
+#: languages/seedprod-lite.php:9139
 msgid "Links Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9100
+#: languages/seedprod-lite.php:9142
 msgid "Product Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:9103
+#: languages/seedprod-lite.php:9145
 msgid "Download Cart Preview Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:9107
+#: languages/seedprod-lite.php:9149
 msgid "- Select ID -"
 msgstr ""
 
-#: languages/seedprod-lite.php:9110
+#: languages/seedprod-lite.php:9152
 msgid "Buy Now Button Preview Not Available. Please Select Product."
 msgstr ""
 
-#: languages/seedprod-lite.php:9113
+#: languages/seedprod-lite.php:9155
 msgid "Download Add To Cart Preview Not Available. Please Select Product."
 msgstr ""
 
-#: languages/seedprod-lite.php:9117
+#: languages/seedprod-lite.php:9159
 msgid "Please enter parameter name"
 msgstr ""
 
-#: languages/seedprod-lite.php:9120
+#: languages/seedprod-lite.php:9162
 msgid "Please enter date/time format"
 msgstr ""
 
-#: languages/seedprod-lite.php:9123
+#: languages/seedprod-lite.php:9165
 msgid "Please select date/time format"
 msgstr ""
 
-#: languages/seedprod-lite.php:9126
+#: languages/seedprod-lite.php:9168
 msgid "Dynamic Text Replacement"
 msgstr ""
 
-#: languages/seedprod-lite.php:9129
+#: languages/seedprod-lite.php:9171
 msgid "DateTime"
 msgstr ""
 
-#: languages/seedprod-lite.php:9132
+#: languages/seedprod-lite.php:9174
 msgid "Query Parameter"
 msgstr ""
 
-#: languages/seedprod-lite.php:9135
+#: languages/seedprod-lite.php:9177
 msgid "Today"
 msgstr ""
 
-#: languages/seedprod-lite.php:9138
+#: languages/seedprod-lite.php:9180
 msgid "Tomorrow"
 msgstr ""
 
-#: languages/seedprod-lite.php:9141
+#: languages/seedprod-lite.php:9183
 msgid "Today Date"
 msgstr ""
 
-#: languages/seedprod-lite.php:9144
+#: languages/seedprod-lite.php:9186
 msgid "Tomorrow Date"
 msgstr ""
 
-#: languages/seedprod-lite.php:9148
+#: languages/seedprod-lite.php:9190
 msgid "Month"
 msgstr ""
 
-#: languages/seedprod-lite.php:9151
+#: languages/seedprod-lite.php:9193
 msgid "Next Month"
 msgstr ""
 
-#: languages/seedprod-lite.php:9155
+#: languages/seedprod-lite.php:9197
 msgid "Year"
 msgstr ""
 
-#: languages/seedprod-lite.php:9158
+#: languages/seedprod-lite.php:9200
 msgid "Select Date Time Format"
 msgstr ""
 
-#: languages/seedprod-lite.php:9161
+#: languages/seedprod-lite.php:9203
 msgid "Query Parameters"
 msgstr ""
 
-#: languages/seedprod-lite.php:9165
+#: languages/seedprod-lite.php:9207
 msgid "Parameter Name"
 msgstr ""
 
-#: languages/seedprod-lite.php:9168
+#: languages/seedprod-lite.php:9210
 msgid "Default Value"
 msgstr ""
 
-#: languages/seedprod-lite.php:9171
+#: languages/seedprod-lite.php:9213
 msgid "Insert Dynamic Tags"
 msgstr ""
 
-#: languages/seedprod-lite.php:9174
+#: languages/seedprod-lite.php:9216
 msgid "Add Dynamic Tags"
 msgstr ""
 
-#: languages/seedprod-lite.php:9177
+#: languages/seedprod-lite.php:9219
 msgid "Select Tag"
 msgstr ""
 
-#: languages/seedprod-lite.php:9183
+#: languages/seedprod-lite.php:9225
 msgid "Custom Key"
 msgstr ""
 
-#: languages/seedprod-lite.php:9186
+#: languages/seedprod-lite.php:9228
 msgid "- Select -"
 msgstr ""
 
-#: languages/seedprod-lite.php:9189
+#: languages/seedprod-lite.php:9231
 msgid "Please select a tag"
 msgstr ""
 
-#: languages/seedprod-lite.php:9197
+#: languages/seedprod-lite.php:9239
 msgid "ACF Field"
 msgstr ""
 
-#: languages/seedprod-lite.php:9203
+#: languages/seedprod-lite.php:9245
 msgid "Categories"
 msgstr ""
 
-#: languages/seedprod-lite.php:9206
+#: languages/seedprod-lite.php:9248
 msgid "Select Taxonomy"
 msgstr ""
 
-#: languages/seedprod-lite.php:9209
+#: languages/seedprod-lite.php:9251
 msgid "e.g. ,"
 msgstr ""
 
-#: languages/seedprod-lite.php:9212
+#: languages/seedprod-lite.php:9254
 msgid "Show Advanced Settings"
 msgstr ""
 
-#: languages/seedprod-lite.php:9215
+#: languages/seedprod-lite.php:9257
 msgid "Fallback"
 msgstr ""
 
-#: languages/seedprod-lite.php:9218
+#: languages/seedprod-lite.php:9260
 msgid "Post Published"
 msgstr ""
 
-#: languages/seedprod-lite.php:9221
+#: languages/seedprod-lite.php:9263
 msgid "Post Modified"
 msgstr ""
 
-#: languages/seedprod-lite.php:9224
+#: languages/seedprod-lite.php:9266
 msgid "Format"
 msgstr ""
 
-#: languages/seedprod-lite.php:9230
+#: languages/seedprod-lite.php:9272
 msgid "Y-m-d"
 msgstr ""
 
-#: languages/seedprod-lite.php:9233
+#: languages/seedprod-lite.php:9275
 msgid "m/d/Y"
 msgstr ""
 
-#: languages/seedprod-lite.php:9236
+#: languages/seedprod-lite.php:9278
 msgid "d/m/Y"
 msgstr ""
 
-#: languages/seedprod-lite.php:9239
+#: languages/seedprod-lite.php:9281
 msgid "e.g. Y-m-d"
 msgstr ""
 
-#: languages/seedprod-lite.php:9242
+#: languages/seedprod-lite.php:9284
 msgid "Meta Key"
 msgstr ""
 
-#: languages/seedprod-lite.php:9245
+#: languages/seedprod-lite.php:9287
 msgid "Include Context"
 msgstr ""
 
-#: languages/seedprod-lite.php:9248
+#: languages/seedprod-lite.php:9290
 msgid "Show Home Title"
 msgstr ""
 
-#: languages/seedprod-lite.php:9252
+#: languages/seedprod-lite.php:9294
 msgid "g:i a"
 msgstr ""
 
-#: languages/seedprod-lite.php:9256
+#: languages/seedprod-lite.php:9298
 msgid "g:i A"
 msgstr ""
 
-#: languages/seedprod-lite.php:9260
+#: languages/seedprod-lite.php:9302
 msgid "H:i"
 msgstr ""
 
-#: languages/seedprod-lite.php:9263
+#: languages/seedprod-lite.php:9305
 msgid "Custom Format"
 msgstr ""
 
-#: languages/seedprod-lite.php:9266
+#: languages/seedprod-lite.php:9308
 msgid "e.g. Y-m-d g:i a"
 msgstr ""
 
-#: languages/seedprod-lite.php:9269
+#: languages/seedprod-lite.php:9311
 msgid "Get"
 msgstr ""
 
-#: languages/seedprod-lite.php:9272
+#: languages/seedprod-lite.php:9314
 msgid "Query Var"
 msgstr ""
 
-#: languages/seedprod-lite.php:9275
+#: languages/seedprod-lite.php:9317
 msgid "Username"
 msgstr ""
 
-#: languages/seedprod-lite.php:9278
+#: languages/seedprod-lite.php:9320
 msgid "First Name"
 msgstr ""
 
-#: languages/seedprod-lite.php:9281
+#: languages/seedprod-lite.php:9323
 msgid "Last Name"
 msgstr ""
 
-#: languages/seedprod-lite.php:9284
+#: languages/seedprod-lite.php:9326
 msgid "Bio"
 msgstr ""
 
-#: languages/seedprod-lite.php:9287
+#: languages/seedprod-lite.php:9329
 msgid "User Meta"
 msgstr ""
 
-#: languages/seedprod-lite.php:9290
+#: languages/seedprod-lite.php:9332
 msgid "Data"
 msgstr ""
 
-#: languages/seedprod-lite.php:9293
+#: languages/seedprod-lite.php:9335
 msgid "File URL"
 msgstr ""
 
-#: languages/seedprod-lite.php:9296
+#: languages/seedprod-lite.php:9338
 msgid "Attachment URL"
 msgstr ""
 
-#: languages/seedprod-lite.php:9299
+#: languages/seedprod-lite.php:9341
 msgid "No Comments Format"
 msgstr ""
 
-#: languages/seedprod-lite.php:9302
+#: languages/seedprod-lite.php:9344
 msgid "One Comment Format"
 msgstr ""
 
-#: languages/seedprod-lite.php:9305
+#: languages/seedprod-lite.php:9347
 msgid "Many Comments Format"
 msgstr ""
 
-#: languages/seedprod-lite.php:9308
+#: languages/seedprod-lite.php:9350
 msgid "Comments Link"
 msgstr ""
 
-#: languages/seedprod-lite.php:9311
+#: languages/seedprod-lite.php:9353
 msgid "e.g. g:i a"
 msgstr ""
 
-#: languages/seedprod-lite.php:9314
+#: languages/seedprod-lite.php:9356
 msgid "Post ID"
 msgstr ""
 
-#: languages/seedprod-lite.php:9317
+#: languages/seedprod-lite.php:9359
 msgid "Post Date"
 msgstr ""
 
-#: languages/seedprod-lite.php:9320
+#: languages/seedprod-lite.php:9362
 msgid "Post Time"
 msgstr ""
 
-#: languages/seedprod-lite.php:9329
+#: languages/seedprod-lite.php:9371
 msgid "Post Terms"
 msgstr ""
 
-#: languages/seedprod-lite.php:9332
+#: languages/seedprod-lite.php:9374
 msgid "Post Custom Field"
 msgstr ""
 
-#: languages/seedprod-lite.php:9335
+#: languages/seedprod-lite.php:9377
 msgid "Archive Meta"
 msgstr ""
 
-#: languages/seedprod-lite.php:9338
+#: languages/seedprod-lite.php:9380
 msgid "Archive Description"
 msgstr ""
 
-#: languages/seedprod-lite.php:9341
+#: languages/seedprod-lite.php:9383
 msgid "Page Title"
 msgstr ""
 
-#: languages/seedprod-lite.php:9344
+#: languages/seedprod-lite.php:9386
 msgid "Site Tagline"
 msgstr ""
 
-#: languages/seedprod-lite.php:9347
+#: languages/seedprod-lite.php:9389
 msgid "Site Title"
 msgstr ""
 
-#: languages/seedprod-lite.php:9353
+#: languages/seedprod-lite.php:9395
 msgid "Current Date Time"
 msgstr ""
 
-#: languages/seedprod-lite.php:9356
+#: languages/seedprod-lite.php:9398
 msgid "Request Parameter"
 msgstr ""
 
-#: languages/seedprod-lite.php:9359
+#: languages/seedprod-lite.php:9401
 msgid "User Info"
 msgstr ""
 
-#: languages/seedprod-lite.php:9362
+#: languages/seedprod-lite.php:9404
 msgid "Featured Image Data"
 msgstr ""
 
-#: languages/seedprod-lite.php:9365
+#: languages/seedprod-lite.php:9407
 msgid "Author Info"
 msgstr ""
 
-#: languages/seedprod-lite.php:9368
+#: languages/seedprod-lite.php:9410
 msgid "Author Meta"
 msgstr ""
 
-#: languages/seedprod-lite.php:9371
+#: languages/seedprod-lite.php:9413
 msgid "Author Name"
 msgstr ""
 
-#: languages/seedprod-lite.php:9374
+#: languages/seedprod-lite.php:9416
 msgid "Author Profile Picture"
 msgstr ""
 
-#: languages/seedprod-lite.php:9377
+#: languages/seedprod-lite.php:9419
 msgid "User Profile Picture"
 msgstr ""
 
-#: languages/seedprod-lite.php:9380
+#: languages/seedprod-lite.php:9422
 msgid "Comments Number"
 msgstr ""
 
-#: languages/seedprod-lite.php:9383
+#: languages/seedprod-lite.php:9425
 msgid "Solid Line"
 msgstr ""
 
-#: languages/seedprod-lite.php:9387
+#: languages/seedprod-lite.php:9429
 msgid "Double"
 msgstr ""
 
-#: languages/seedprod-lite.php:9390
+#: languages/seedprod-lite.php:9432
 msgid "Add Element"
 msgstr ""
 
-#: languages/seedprod-lite.php:9393
+#: languages/seedprod-lite.php:9435
 msgid "Static"
 msgstr ""
 
-#: languages/seedprod-lite.php:9397
+#: languages/seedprod-lite.php:9439
 msgid "Relative"
 msgstr ""
 
-#: languages/seedprod-lite.php:9400
+#: languages/seedprod-lite.php:9442
 msgid "Sticky"
 msgstr ""
 
-#: languages/seedprod-lite.php:9403
+#: languages/seedprod-lite.php:9445
 msgid "Overflow"
 msgstr ""
 
-#: languages/seedprod-lite.php:9407
+#: languages/seedprod-lite.php:9449
 msgid "Scroll"
 msgstr ""
 
-#: languages/seedprod-lite.php:9410
+#: languages/seedprod-lite.php:9452
 msgid "Device Visibility"
 msgstr ""
 
-#: languages/seedprod-lite.php:9413
+#: languages/seedprod-lite.php:9455
 msgid "Hide on Desktop"
 msgstr ""
 
-#: languages/seedprod-lite.php:9416
+#: languages/seedprod-lite.php:9458
 msgid "Hide on Mobile"
 msgstr ""
 
-#: languages/seedprod-lite.php:9419
+#: languages/seedprod-lite.php:9461
 msgid "Hide on Tablet"
 msgstr ""
 
-#: languages/seedprod-lite.php:9425
+#: languages/seedprod-lite.php:9467
 msgid "Edit Custom HTML"
 msgstr ""
 
-#: languages/seedprod-lite.php:9428
+#: languages/seedprod-lite.php:9470
 msgid "Enter Your HTML"
 msgstr ""
 
-#: languages/seedprod-lite.php:9431
+#: languages/seedprod-lite.php:9473
 msgid "Starting Number"
 msgstr ""
 
-#: languages/seedprod-lite.php:9434
+#: languages/seedprod-lite.php:9476
 msgid "Ending Number"
 msgstr ""
 
-#: languages/seedprod-lite.php:9437
+#: languages/seedprod-lite.php:9479
 msgid "Number Prefix"
 msgstr ""
 
-#: languages/seedprod-lite.php:9440
+#: languages/seedprod-lite.php:9482
 msgid "Number Suffix"
 msgstr ""
 
-#: languages/seedprod-lite.php:9443
+#: languages/seedprod-lite.php:9485
 msgid "Animation Duration"
 msgstr ""
 
-#: languages/seedprod-lite.php:9446
+#: languages/seedprod-lite.php:9488
 msgid "Thousands Separator"
 msgstr ""
 
-#: languages/seedprod-lite.php:9449
+#: languages/seedprod-lite.php:9491
 msgid "Dot"
 msgstr ""
 
-#: languages/seedprod-lite.php:9452
+#: languages/seedprod-lite.php:9494
 msgid "Title Text Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9455
+#: languages/seedprod-lite.php:9497
 msgid "Number Text Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9458
+#: languages/seedprod-lite.php:9500
 msgid "Number Align"
 msgstr ""
 
-#: languages/seedprod-lite.php:9462
+#: languages/seedprod-lite.php:9504
 msgid "Title Align"
 msgstr ""
 
-#: languages/seedprod-lite.php:9465
+#: languages/seedprod-lite.php:9507
 msgid "Number Shadow"
 msgstr ""
 
-#: languages/seedprod-lite.php:9468
+#: languages/seedprod-lite.php:9510
 msgid "Title Shadow"
 msgstr ""
 
-#: languages/seedprod-lite.php:9471
+#: languages/seedprod-lite.php:9513
 msgid "Number Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:9474
+#: languages/seedprod-lite.php:9516
 msgid "Counter Block"
 msgstr ""
 
-#: languages/seedprod-lite.php:9477
+#: languages/seedprod-lite.php:9519
 msgid "Countdown Type"
 msgstr ""
 
-#: languages/seedprod-lite.php:9480
+#: languages/seedprod-lite.php:9522
 msgid "Visitor Timer (Evergreen)"
 msgstr ""
 
-#: languages/seedprod-lite.php:9483
+#: languages/seedprod-lite.php:9525
 msgid "DateTime Countdown"
 msgstr ""
 
-#: languages/seedprod-lite.php:9486
+#: languages/seedprod-lite.php:9528
 msgid "Set Timer For"
 msgstr ""
 
-#: languages/seedprod-lite.php:9489
+#: languages/seedprod-lite.php:9531
 msgid "End Date"
 msgstr ""
 
-#: languages/seedprod-lite.php:9492
+#: languages/seedprod-lite.php:9534
 msgid "Timezone"
 msgstr ""
 
-#: languages/seedprod-lite.php:9495
+#: languages/seedprod-lite.php:9537
 msgid "Action To Take On Expires"
 msgstr ""
 
-#: languages/seedprod-lite.php:9498
+#: languages/seedprod-lite.php:9540
 msgid "Customize Labels"
 msgstr ""
 
-#: languages/seedprod-lite.php:9501
+#: languages/seedprod-lite.php:9543
 msgid "Day Label"
 msgstr ""
 
-#: languages/seedprod-lite.php:9504
+#: languages/seedprod-lite.php:9546
 msgid "Hour Label"
 msgstr ""
 
-#: languages/seedprod-lite.php:9507
+#: languages/seedprod-lite.php:9549
 msgid "Minute Label"
 msgstr ""
 
-#: languages/seedprod-lite.php:9510
+#: languages/seedprod-lite.php:9552
 msgid "Second Label"
 msgstr ""
 
-#: languages/seedprod-lite.php:9513
+#: languages/seedprod-lite.php:9555
 msgid "Hours"
 msgstr ""
 
-#: languages/seedprod-lite.php:9516
+#: languages/seedprod-lite.php:9558
 msgid "Minutes"
 msgstr ""
 
-#: languages/seedprod-lite.php:9519
+#: languages/seedprod-lite.php:9561
 msgid "Seconds"
 msgstr ""
 
-#: languages/seedprod-lite.php:9522
+#: languages/seedprod-lite.php:9564
 msgid "Highlight Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9525
+#: languages/seedprod-lite.php:9567
 msgid "Restart"
 msgstr ""
 
-#: languages/seedprod-lite.php:9528
+#: languages/seedprod-lite.php:9570
 msgid "Select Date"
 msgstr ""
 
-#: languages/seedprod-lite.php:9531
+#: languages/seedprod-lite.php:9573
 msgid "Heading 1"
 msgstr ""
 
-#: languages/seedprod-lite.php:9534
+#: languages/seedprod-lite.php:9576
 msgid "Heading 2"
 msgstr ""
 
-#: languages/seedprod-lite.php:9537
+#: languages/seedprod-lite.php:9579
 msgid "Content Area 1"
 msgstr ""
 
-#: languages/seedprod-lite.php:9540
+#: languages/seedprod-lite.php:9582
 msgid "Content Area 2"
 msgstr ""
 
-#: languages/seedprod-lite.php:9543
+#: languages/seedprod-lite.php:9585
 msgid "Toggle"
 msgstr ""
 
-#: languages/seedprod-lite.php:9546
+#: languages/seedprod-lite.php:9588
 msgid "Content 1"
 msgstr ""
 
-#: languages/seedprod-lite.php:9549
+#: languages/seedprod-lite.php:9591
 msgid "Content 2"
 msgstr ""
 
-#: languages/seedprod-lite.php:9553
+#: languages/seedprod-lite.php:9595
 msgid "Before Label"
 msgstr ""
 
-#: languages/seedprod-lite.php:9557
+#: languages/seedprod-lite.php:9599
 msgid "After Label"
 msgstr ""
 
-#: languages/seedprod-lite.php:9560
+#: languages/seedprod-lite.php:9602
 msgid "Templates Parts"
 msgstr ""
 
-#: languages/seedprod-lite.php:9563
+#: languages/seedprod-lite.php:9605
 msgid "Section Content"
 msgstr ""
 
-#: languages/seedprod-lite.php:9566
+#: languages/seedprod-lite.php:9608
 msgid "First Background Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9569
+#: languages/seedprod-lite.php:9611
 msgid "Second Background Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9572
+#: languages/seedprod-lite.php:9614
 msgid "Switcher Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9575
+#: languages/seedprod-lite.php:9617
 msgid "Heading 1 Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9578
+#: languages/seedprod-lite.php:9620
 msgid "Heading 2 Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9581
+#: languages/seedprod-lite.php:9623
 msgid "Content 1 Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9584
+#: languages/seedprod-lite.php:9626
 msgid "Content 2 Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9588
+#: languages/seedprod-lite.php:9630
 msgid "Orientation"
 msgstr ""
 
-#: languages/seedprod-lite.php:9592
+#: languages/seedprod-lite.php:9634
 msgid "Slider Orientation"
 msgstr ""
 
-#: languages/seedprod-lite.php:9596
+#: languages/seedprod-lite.php:9638
 msgid "Move on Hover"
 msgstr ""
 
-#: languages/seedprod-lite.php:9600
+#: languages/seedprod-lite.php:9642
 msgid "Comparison Handle"
 msgstr ""
 
-#: languages/seedprod-lite.php:9604
+#: languages/seedprod-lite.php:9646
 msgid "Handle Initial Offset"
 msgstr ""
 
-#: languages/seedprod-lite.php:9608
+#: languages/seedprod-lite.php:9650
 msgid "Handle Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9612
+#: languages/seedprod-lite.php:9654
 msgid "Handle Thickness"
 msgstr ""
 
-#: languages/seedprod-lite.php:9616
+#: languages/seedprod-lite.php:9658
 msgid "Circle Width"
 msgstr ""
 
-#: languages/seedprod-lite.php:9620
+#: languages/seedprod-lite.php:9662
 msgid "Circle Radius"
 msgstr ""
 
-#: languages/seedprod-lite.php:9624
+#: languages/seedprod-lite.php:9666
 msgid "Triangle Size"
 msgstr ""
 
-#: languages/seedprod-lite.php:9627
+#: languages/seedprod-lite.php:9669
 msgid "Heading / Content"
 msgstr ""
 
-#: languages/seedprod-lite.php:9630
+#: languages/seedprod-lite.php:9672
 msgid "Switcher"
 msgstr ""
 
-#: languages/seedprod-lite.php:9633
+#: languages/seedprod-lite.php:9675
 msgid "Switch Style"
 msgstr ""
 
-#: languages/seedprod-lite.php:9636
+#: languages/seedprod-lite.php:9678
 msgid "Round"
 msgstr ""
 
-#: languages/seedprod-lite.php:9639
+#: languages/seedprod-lite.php:9681
 msgid "Label Box"
 msgstr ""
 
-#: languages/seedprod-lite.php:9642
+#: languages/seedprod-lite.php:9684
 msgid "Switch Size"
 msgstr ""
 
-#: languages/seedprod-lite.php:9645
+#: languages/seedprod-lite.php:9687
 msgid "Mini"
 msgstr ""
 
-#: languages/seedprod-lite.php:9648
+#: languages/seedprod-lite.php:9690
 msgid "Loading Template Parts..."
 msgstr ""
 
-#: languages/seedprod-lite.php:9651
+#: languages/seedprod-lite.php:9693
 msgid "Header 1 Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:9654
+#: languages/seedprod-lite.php:9696
 msgid "Header 2 Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:9657
+#: languages/seedprod-lite.php:9699
 msgid "Content 1 Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:9660
+#: languages/seedprod-lite.php:9702
 msgid "Content 2 Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:9664
+#: languages/seedprod-lite.php:9706
 msgid "Select a Form"
 msgstr ""
 
-#: languages/seedprod-lite.php:9667
+#: languages/seedprod-lite.php:9709
 msgid "Need to make changes? Edit the selected form."
 msgstr ""
 
-#: languages/seedprod-lite.php:9670
+#: languages/seedprod-lite.php:9712
 msgid "+ New Form"
 msgstr ""
 
-#: languages/seedprod-lite.php:9673
+#: languages/seedprod-lite.php:9715
 msgid "Install Contact Form plugin:"
 msgstr ""
 
-#: languages/seedprod-lite.php:9676
+#: languages/seedprod-lite.php:9718
 msgid "Install WPForms"
 msgstr ""
 
-#: languages/seedprod-lite.php:9679
+#: languages/seedprod-lite.php:9721
 msgid "Activate WPForms"
 msgstr ""
 
-#: languages/seedprod-lite.php:9682
+#: languages/seedprod-lite.php:9724
 msgid "You can use WPForms to build contact forms, surveys, payment forms, and more with just a few clicks."
 msgstr ""
 
-#: languages/seedprod-lite.php:9685
+#: languages/seedprod-lite.php:9727
 msgid "Global Colors"
 msgstr ""
 
-#: languages/seedprod-lite.php:9688
+#: languages/seedprod-lite.php:9730
 msgid "Common Colors"
 msgstr ""
 
-#: languages/seedprod-lite.php:9691
+#: languages/seedprod-lite.php:9733
 msgid "Recently Used"
 msgstr ""
 
-#: languages/seedprod-lite.php:9694
+#: languages/seedprod-lite.php:9736
 msgid "Global Theme Colors"
 msgstr ""
 
-#: languages/seedprod-lite.php:9697
+#: languages/seedprod-lite.php:9739
 msgid "Column Width"
 msgstr ""
 
-#: languages/seedprod-lite.php:9700
+#: languages/seedprod-lite.php:9742
 msgid "The border color is required for the border width to take effect."
 msgstr ""
 
-#: languages/seedprod-lite.php:9703
+#: languages/seedprod-lite.php:9745
 msgid "Review Source"
 msgstr ""
 
-#: languages/seedprod-lite.php:9706
+#: languages/seedprod-lite.php:9748
 msgid "Google Places"
 msgstr ""
 
-#: languages/seedprod-lite.php:9709
+#: languages/seedprod-lite.php:9751
 msgid "Yelp"
 msgstr ""
 
-#: languages/seedprod-lite.php:9712
+#: languages/seedprod-lite.php:9754
 msgid "Google & Yelp"
 msgstr ""
 
-#: languages/seedprod-lite.php:9715
+#: languages/seedprod-lite.php:9757
 msgid "Google Place ID"
 msgstr ""
 
-#: languages/seedprod-lite.php:9718
+#: languages/seedprod-lite.php:9760
 msgid "Yelp Business ID"
 msgstr ""
 
-#: languages/seedprod-lite.php:9721
+#: languages/seedprod-lite.php:9763
 msgid "Language Code"
 msgstr ""
 
-#: languages/seedprod-lite.php:9724
+#: languages/seedprod-lite.php:9766
 msgid "Reload Reviews"
 msgstr ""
 
-#: languages/seedprod-lite.php:9727
+#: languages/seedprod-lite.php:9769
 msgid "Hour"
 msgstr ""
 
-#: languages/seedprod-lite.php:9730
+#: languages/seedprod-lite.php:9772
 msgid "Day"
 msgstr ""
 
-#: languages/seedprod-lite.php:9733
+#: languages/seedprod-lite.php:9775
 msgid "Week"
 msgstr ""
 
-#: languages/seedprod-lite.php:9736
+#: languages/seedprod-lite.php:9778
 msgid "Filters"
 msgstr ""
 
-#: languages/seedprod-lite.php:9739
+#: languages/seedprod-lite.php:9781
 msgid "Filter By"
 msgstr ""
 
-#: languages/seedprod-lite.php:9742
+#: languages/seedprod-lite.php:9784
 msgid "No Filter"
 msgstr ""
 
-#: languages/seedprod-lite.php:9747
+#: languages/seedprod-lite.php:9789
 msgid "Review Date"
 msgstr ""
 
-#: languages/seedprod-lite.php:9750
+#: languages/seedprod-lite.php:9792
 msgid "Minimum Rating"
 msgstr ""
 
-#: languages/seedprod-lite.php:9753
+#: languages/seedprod-lite.php:9795
 msgid "2 star"
 msgstr ""
 
-#: languages/seedprod-lite.php:9756
+#: languages/seedprod-lite.php:9798
 msgid "3 star"
 msgstr ""
 
-#: languages/seedprod-lite.php:9759
+#: languages/seedprod-lite.php:9801
 msgid "4 star"
 msgstr ""
 
-#: languages/seedprod-lite.php:9762
+#: languages/seedprod-lite.php:9804
 msgid "5 star"
 msgstr ""
 
-#: languages/seedprod-lite.php:9765
+#: languages/seedprod-lite.php:9807
 msgid "No Minimum Rating"
 msgstr ""
 
-#: languages/seedprod-lite.php:9768
+#: languages/seedprod-lite.php:9810
 msgid "Reviewer Info"
 msgstr ""
 
-#: languages/seedprod-lite.php:9771
+#: languages/seedprod-lite.php:9813
 msgid "Reviewer Image"
 msgstr ""
 
-#: languages/seedprod-lite.php:9774
+#: languages/seedprod-lite.php:9816
 msgid "Above Name"
 msgstr ""
 
-#: languages/seedprod-lite.php:9777
+#: languages/seedprod-lite.php:9819
 msgid "Left of Name"
 msgstr ""
 
-#: languages/seedprod-lite.php:9780
+#: languages/seedprod-lite.php:9822
 msgid "Left of all content"
 msgstr ""
 
-#: languages/seedprod-lite.php:9784
+#: languages/seedprod-lite.php:9826
 msgid "Reviewer Name"
 msgstr ""
 
-#: languages/seedprod-lite.php:9787
+#: languages/seedprod-lite.php:9829
 msgid "Link Name"
 msgstr ""
 
-#: languages/seedprod-lite.php:9790
+#: languages/seedprod-lite.php:9832
 msgid "Review Date Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9793
+#: languages/seedprod-lite.php:9835
 msgid "Numeric"
 msgstr ""
 
-#: languages/seedprod-lite.php:9797
+#: languages/seedprod-lite.php:9839
 msgid "Reviewer Name Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9800
+#: languages/seedprod-lite.php:9842
 msgid "Unmasked Icon Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9803
+#: languages/seedprod-lite.php:9845
 msgid "Review Text"
 msgstr ""
 
-#: languages/seedprod-lite.php:9806
+#: languages/seedprod-lite.php:9848
 msgid "Text Length"
 msgstr ""
 
-#: languages/seedprod-lite.php:9809
+#: languages/seedprod-lite.php:9851
 msgid "Read More Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9812
+#: languages/seedprod-lite.php:9854
 msgid "Date Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9815
+#: languages/seedprod-lite.php:9857
 msgid "Content Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:9818
+#: languages/seedprod-lite.php:9860
 msgid "No of Reviews"
 msgstr ""
 
-#: languages/seedprod-lite.php:9821
+#: languages/seedprod-lite.php:9863
 msgid "Select Layout"
 msgstr ""
 
-#: languages/seedprod-lite.php:9824
+#: languages/seedprod-lite.php:9866
 msgid "Please add Google Places API Key "
 msgstr ""
 
-#: languages/seedprod-lite.php:9827
+#: languages/seedprod-lite.php:9869
 msgid "You are connected to Google Places API Key"
 msgstr ""
 
-#: languages/seedprod-lite.php:9830
+#: languages/seedprod-lite.php:9872
 msgid "Please add Yelp API Key "
 msgstr ""
 
-#: languages/seedprod-lite.php:9833
+#: languages/seedprod-lite.php:9875
 msgid " here "
 msgstr ""
 
-#: languages/seedprod-lite.php:9836
+#: languages/seedprod-lite.php:9878
 msgid "You are connected to Yelp API Key"
 msgstr ""
 
-#: languages/seedprod-lite.php:9839
+#: languages/seedprod-lite.php:9881
 msgid "Google allows maximum 5 reviews."
 msgstr ""
 
-#: languages/seedprod-lite.php:9842
+#: languages/seedprod-lite.php:9884
 msgid "Yelp allows maximum 3 reviews."
 msgstr ""
 
-#: languages/seedprod-lite.php:9845
+#: languages/seedprod-lite.php:9887
 msgid "Google + Yelp allows maximum 8 reviews total."
 msgstr ""
 
-#: languages/seedprod-lite.php:9848
+#: languages/seedprod-lite.php:9890
 msgid "Click here"
 msgstr ""
 
-#: languages/seedprod-lite.php:9851
+#: languages/seedprod-lite.php:9893
 msgid " to find your Google Place ID."
 msgstr ""
 
-#: languages/seedprod-lite.php:9854
+#: languages/seedprod-lite.php:9896
 msgid " to check your Language code."
 msgstr ""
 
-#: languages/seedprod-lite.php:9857
+#: languages/seedprod-lite.php:9899
 msgid " to find your Yelp Business ID."
 msgstr ""
 
-#: languages/seedprod-lite.php:9860
+#: languages/seedprod-lite.php:9902
 msgid "Reviewer Name Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:9863
+#: languages/seedprod-lite.php:9905
 msgid "Review Date Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:9866
+#: languages/seedprod-lite.php:9908
 msgid "Loading Business Review."
 msgstr ""
 
-#: languages/seedprod-lite.php:9869
+#: languages/seedprod-lite.php:9911
 msgid "Review Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:9873
+#: languages/seedprod-lite.php:9915
 msgid "Loading Reviews..."
 msgstr ""
 
-#: languages/seedprod-lite.php:9876
+#: languages/seedprod-lite.php:9918
 msgid " Please add Google Places API Key. "
 msgstr ""
 
-#: languages/seedprod-lite.php:9879
+#: languages/seedprod-lite.php:9921
 msgid " Please add Google Places Id. "
 msgstr ""
 
-#: languages/seedprod-lite.php:9882
+#: languages/seedprod-lite.php:9924
 msgid " Please add Yelp API Key. "
 msgstr ""
 
-#: languages/seedprod-lite.php:9885
+#: languages/seedprod-lite.php:9927
 msgid " Please add Yelp Business Id. "
 msgstr ""
 
-#: languages/seedprod-lite.php:9888
+#: languages/seedprod-lite.php:9930
 msgid "Business Days and Timing"
 msgstr ""
 
-#: languages/seedprod-lite.php:9891
+#: languages/seedprod-lite.php:9933
 msgid "Enter Day"
 msgstr ""
 
-#: languages/seedprod-lite.php:9894
+#: languages/seedprod-lite.php:9936
 msgid "Enter Time"
 msgstr ""
 
-#: languages/seedprod-lite.php:9897
+#: languages/seedprod-lite.php:9939
 msgid "Time Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:9903
+#: languages/seedprod-lite.php:9945
 msgid "Before Image"
 msgstr ""
 
-#: languages/seedprod-lite.php:9906
+#: languages/seedprod-lite.php:9948
 msgid "After Image"
 msgstr ""
 
-#: languages/seedprod-lite.php:9909
+#: languages/seedprod-lite.php:9951
 msgid "Before Image Alt Text"
 msgstr ""
 
-#: languages/seedprod-lite.php:9912
+#: languages/seedprod-lite.php:9954
 msgid "After Image Alt Text"
 msgstr ""
 
-#: languages/seedprod-lite.php:9915
+#: languages/seedprod-lite.php:9957
 msgid "Before / After Label Styles"
 msgstr ""
 
-#: languages/seedprod-lite.php:9918
+#: languages/seedprod-lite.php:9960
 msgid "Background Style"
 msgstr ""
 
-#: languages/seedprod-lite.php:9921
+#: languages/seedprod-lite.php:9963
 msgid "Background Position"
 msgstr ""
 
-#: languages/seedprod-lite.php:9924
+#: languages/seedprod-lite.php:9966
 msgid "Full Screen Cover - Fixed"
 msgstr ""
 
-#: languages/seedprod-lite.php:9927
+#: languages/seedprod-lite.php:9969
 msgid "100% Width Top"
 msgstr ""
 
-#: languages/seedprod-lite.php:9931
+#: languages/seedprod-lite.php:9973
 msgid "Repeat"
 msgstr ""
 
-#: languages/seedprod-lite.php:9934
+#: languages/seedprod-lite.php:9976
 msgid "Repeat Horizontal Top"
 msgstr ""
 
-#: languages/seedprod-lite.php:9937
+#: languages/seedprod-lite.php:9979
 msgid "Repeat Horizontal Bottom"
 msgstr ""
 
-#: languages/seedprod-lite.php:9940
+#: languages/seedprod-lite.php:9982
 msgid "Repeat Vertical Center"
 msgstr ""
 
-#: languages/seedprod-lite.php:9943
+#: languages/seedprod-lite.php:9985
 msgid "100% Width Bottom"
 msgstr ""
 
-#: languages/seedprod-lite.php:9946
+#: languages/seedprod-lite.php:9988
 msgid "Custom Position"
 msgstr ""
 
-#: languages/seedprod-lite.php:9949
+#: languages/seedprod-lite.php:9991
 msgid "Background Image"
 msgstr ""
 
-#: languages/seedprod-lite.php:9952
+#: languages/seedprod-lite.php:9994
 msgid "Full Screen Contain - Fixed"
 msgstr ""
 
-#: languages/seedprod-lite.php:9955
+#: languages/seedprod-lite.php:9997
 msgid "Full Screen Cover"
 msgstr ""
 
-#: languages/seedprod-lite.php:9958
+#: languages/seedprod-lite.php:10000
 msgid "Full Screen Contain"
 msgstr ""
 
-#: languages/seedprod-lite.php:9961
+#: languages/seedprod-lite.php:10003
 msgid "X Position"
 msgstr ""
 
-#: languages/seedprod-lite.php:9964
+#: languages/seedprod-lite.php:10006
 msgid "Y Position"
 msgstr ""
 
-#: languages/seedprod-lite.php:9967
+#: languages/seedprod-lite.php:10009
 msgid "No-repeat"
 msgstr ""
 
-#: languages/seedprod-lite.php:9970
+#: languages/seedprod-lite.php:10012
 msgid "Repeat-x"
 msgstr ""
 
-#: languages/seedprod-lite.php:9973
+#: languages/seedprod-lite.php:10015
 msgid "Repeat-y"
 msgstr ""
 
-#: languages/seedprod-lite.php:9976
+#: languages/seedprod-lite.php:10018
 msgid "Attributes"
 msgstr ""
 
-#: languages/seedprod-lite.php:9979
+#: languages/seedprod-lite.php:10021
 msgid "Custom Class"
 msgstr ""
 
-#: languages/seedprod-lite.php:9982
+#: languages/seedprod-lite.php:10024
 msgid "CSS ID"
 msgstr ""
 
-#: languages/seedprod-lite.php:9985
+#: languages/seedprod-lite.php:10027
 msgid "Custom Attributes"
 msgstr ""
 
-#: languages/seedprod-lite.php:9988
+#: languages/seedprod-lite.php:10030
 msgid "Add custom attributes to the wrapper element. Enter each attribute on a new line. Use the | character to separate the attribute key and value."
 msgstr ""
 
-#: languages/seedprod-lite.php:9991
+#: languages/seedprod-lite.php:10033
 msgid "Animation Effects"
 msgstr ""
 
-#: languages/seedprod-lite.php:9994
+#: languages/seedprod-lite.php:10036
 msgid "Scrolling Effect"
 msgstr ""
 
-#: languages/seedprod-lite.php:9997
+#: languages/seedprod-lite.php:10039
 msgid "Mouse Effect"
 msgstr ""
 
-#: languages/seedprod-lite.php:10000
+#: languages/seedprod-lite.php:10042
 msgid "Vertical Scroll"
 msgstr ""
 
-#: languages/seedprod-lite.php:10004
+#: languages/seedprod-lite.php:10046
 msgid "Direction"
 msgstr ""
 
-#: languages/seedprod-lite.php:10007
+#: languages/seedprod-lite.php:10049
 msgid "Speed"
 msgstr ""
 
-#: languages/seedprod-lite.php:10010
+#: languages/seedprod-lite.php:10052
 msgid "Viewport"
 msgstr ""
 
-#: languages/seedprod-lite.php:10013
+#: languages/seedprod-lite.php:10055
 msgid "Viewport Top %"
 msgstr ""
 
-#: languages/seedprod-lite.php:10016
+#: languages/seedprod-lite.php:10058
 msgid "Up"
 msgstr ""
 
-#: languages/seedprod-lite.php:10019
+#: languages/seedprod-lite.php:10061
 msgid "Down"
 msgstr ""
 
-#: languages/seedprod-lite.php:10022
+#: languages/seedprod-lite.php:10064
 msgid "Horizontal Scroll"
 msgstr ""
 
-#: languages/seedprod-lite.php:10025
+#: languages/seedprod-lite.php:10067
 msgid "To Left"
 msgstr ""
 
-#: languages/seedprod-lite.php:10028
+#: languages/seedprod-lite.php:10070
 msgid "To Right"
 msgstr ""
 
-#: languages/seedprod-lite.php:10031
+#: languages/seedprod-lite.php:10073
 msgid "Transparency"
 msgstr ""
 
-#: languages/seedprod-lite.php:10035
+#: languages/seedprod-lite.php:10077
 msgid "Fade In"
 msgstr ""
 
-#: languages/seedprod-lite.php:10038
+#: languages/seedprod-lite.php:10080
 msgid "Fade Out"
 msgstr ""
 
-#: languages/seedprod-lite.php:10041
+#: languages/seedprod-lite.php:10083
 msgid "Rotate"
 msgstr ""
 
-#: languages/seedprod-lite.php:10044
+#: languages/seedprod-lite.php:10086
 msgid "Scale Up"
 msgstr ""
 
-#: languages/seedprod-lite.php:10047
+#: languages/seedprod-lite.php:10089
 msgid "Scale Down"
 msgstr ""
 
-#: languages/seedprod-lite.php:10050
+#: languages/seedprod-lite.php:10092
 msgid "Mouse Track"
 msgstr ""
 
-#: languages/seedprod-lite.php:10053
+#: languages/seedprod-lite.php:10095
 msgid "Opposite"
 msgstr ""
 
-#: languages/seedprod-lite.php:10056
+#: languages/seedprod-lite.php:10098
 msgid "3D Tilt"
 msgstr ""
 
-#: languages/seedprod-lite.php:10059
+#: languages/seedprod-lite.php:10101
 msgid "Entrance Animation"
 msgstr ""
 
-#: languages/seedprod-lite.php:10062
+#: languages/seedprod-lite.php:10104
 msgid "Select Animation"
 msgstr ""
 
-#: languages/seedprod-lite.php:10065
+#: languages/seedprod-lite.php:10107
 msgid "Fading"
 msgstr ""
 
-#: languages/seedprod-lite.php:10068
+#: languages/seedprod-lite.php:10110
 msgid "Fade In Down"
 msgstr ""
 
-#: languages/seedprod-lite.php:10071
+#: languages/seedprod-lite.php:10113
 msgid "Fade In Left"
 msgstr ""
 
-#: languages/seedprod-lite.php:10074
+#: languages/seedprod-lite.php:10116
 msgid "Fade In Right"
 msgstr ""
 
-#: languages/seedprod-lite.php:10077
+#: languages/seedprod-lite.php:10119
 msgid "Fade In Up"
 msgstr ""
 
-#: languages/seedprod-lite.php:10080
+#: languages/seedprod-lite.php:10122
 msgid "Zooming"
 msgstr ""
 
-#: languages/seedprod-lite.php:10083
+#: languages/seedprod-lite.php:10125
 msgid "Zoom In"
 msgstr ""
 
-#: languages/seedprod-lite.php:10086
+#: languages/seedprod-lite.php:10128
 msgid "Zoom In Down"
 msgstr ""
 
-#: languages/seedprod-lite.php:10089
+#: languages/seedprod-lite.php:10131
 msgid "Zoom In Left"
 msgstr ""
 
-#: languages/seedprod-lite.php:10092
+#: languages/seedprod-lite.php:10134
 msgid "Zoom In Right"
 msgstr ""
 
-#: languages/seedprod-lite.php:10095
+#: languages/seedprod-lite.php:10137
 msgid "Zoom In Up"
 msgstr ""
 
-#: languages/seedprod-lite.php:10099
+#: languages/seedprod-lite.php:10141
 msgid "Rotating"
 msgstr ""
 
-#: languages/seedprod-lite.php:10102
+#: languages/seedprod-lite.php:10144
 msgid "Rotate In"
 msgstr ""
 
-#: languages/seedprod-lite.php:10105
+#: languages/seedprod-lite.php:10147
 msgid "Rotate In Down Left"
 msgstr ""
 
-#: languages/seedprod-lite.php:10108
+#: languages/seedprod-lite.php:10150
 msgid "Rotate In Down Right"
 msgstr ""
 
-#: languages/seedprod-lite.php:10111
+#: languages/seedprod-lite.php:10153
 msgid "Rotate In Up Left"
 msgstr ""
 
-#: languages/seedprod-lite.php:10114
+#: languages/seedprod-lite.php:10156
 msgid "Rotate In Up Right"
 msgstr ""
 
-#: languages/seedprod-lite.php:10117
+#: languages/seedprod-lite.php:10159
 msgid "Attention Seekers"
 msgstr ""
 
-#: languages/seedprod-lite.php:10121
+#: languages/seedprod-lite.php:10163
 msgid "Bounce"
 msgstr ""
 
-#: languages/seedprod-lite.php:10124
+#: languages/seedprod-lite.php:10166
 msgid "Flash"
 msgstr ""
 
-#: languages/seedprod-lite.php:10127
+#: languages/seedprod-lite.php:10169
 msgid "Pulse"
 msgstr ""
 
-#: languages/seedprod-lite.php:10130
+#: languages/seedprod-lite.php:10172
 msgid "Rubber Band"
 msgstr ""
 
-#: languages/seedprod-lite.php:10133
+#: languages/seedprod-lite.php:10175
 msgid "Shake X"
 msgstr ""
 
-#: languages/seedprod-lite.php:10136
+#: languages/seedprod-lite.php:10178
 msgid "Shake Y"
 msgstr ""
 
-#: languages/seedprod-lite.php:10139
+#: languages/seedprod-lite.php:10181
 msgid "Head Shake"
 msgstr ""
 
-#: languages/seedprod-lite.php:10142
+#: languages/seedprod-lite.php:10184
 msgid "Tada"
 msgstr ""
 
-#: languages/seedprod-lite.php:10145
+#: languages/seedprod-lite.php:10187
 msgid "Wobble"
 msgstr ""
 
-#: languages/seedprod-lite.php:10148
+#: languages/seedprod-lite.php:10190
 msgid "Jello"
 msgstr ""
 
-#: languages/seedprod-lite.php:10151
+#: languages/seedprod-lite.php:10193
 msgid "Heart Beat"
 msgstr ""
 
-#: languages/seedprod-lite.php:10154
+#: languages/seedprod-lite.php:10196
 msgid "Back In Down"
 msgstr ""
 
-#: languages/seedprod-lite.php:10157
+#: languages/seedprod-lite.php:10199
 msgid "Back In Left"
 msgstr ""
 
-#: languages/seedprod-lite.php:10160
+#: languages/seedprod-lite.php:10202
 msgid "Back In Right"
 msgstr ""
 
-#: languages/seedprod-lite.php:10163
+#: languages/seedprod-lite.php:10205
 msgid "Back In Up"
 msgstr ""
 
-#: languages/seedprod-lite.php:10167
+#: languages/seedprod-lite.php:10209
 msgid "Bounce In"
 msgstr ""
 
-#: languages/seedprod-lite.php:10170
+#: languages/seedprod-lite.php:10212
 msgid "Bounce In Down"
 msgstr ""
 
-#: languages/seedprod-lite.php:10173
+#: languages/seedprod-lite.php:10215
 msgid "Bounce In Left"
 msgstr ""
 
-#: languages/seedprod-lite.php:10176
+#: languages/seedprod-lite.php:10218
 msgid "Bounce In Right"
 msgstr ""
 
-#: languages/seedprod-lite.php:10179
+#: languages/seedprod-lite.php:10221
 msgid "Bounce In Up"
 msgstr ""
 
-#: languages/seedprod-lite.php:10182
+#: languages/seedprod-lite.php:10224
 msgid "Fade In Down Big"
 msgstr ""
 
-#: languages/seedprod-lite.php:10185
+#: languages/seedprod-lite.php:10227
 msgid "Fade In Left Big"
 msgstr ""
 
-#: languages/seedprod-lite.php:10188
+#: languages/seedprod-lite.php:10230
 msgid "Fade In Right Big"
 msgstr ""
 
-#: languages/seedprod-lite.php:10191
+#: languages/seedprod-lite.php:10233
 msgid "Fade In Up Big"
 msgstr ""
 
-#: languages/seedprod-lite.php:10194
+#: languages/seedprod-lite.php:10236
 msgid "Fade In Top Left"
 msgstr ""
 
-#: languages/seedprod-lite.php:10197
+#: languages/seedprod-lite.php:10239
 msgid "Fade In Top Right"
 msgstr ""
 
-#: languages/seedprod-lite.php:10200
+#: languages/seedprod-lite.php:10242
 msgid "Fade In Bottom Left"
 msgstr ""
 
-#: languages/seedprod-lite.php:10203
+#: languages/seedprod-lite.php:10245
 msgid "Fade In Bottom Right"
 msgstr ""
 
-#: languages/seedprod-lite.php:10206
+#: languages/seedprod-lite.php:10248
 msgid "Flip In X"
 msgstr ""
 
-#: languages/seedprod-lite.php:10209
+#: languages/seedprod-lite.php:10251
 msgid "Flip In Y"
 msgstr ""
 
-#: languages/seedprod-lite.php:10212
+#: languages/seedprod-lite.php:10254
 msgid "Light Speed In Left"
 msgstr ""
 
-#: languages/seedprod-lite.php:10215
+#: languages/seedprod-lite.php:10257
 msgid "Light Speed In Right"
 msgstr ""
 
-#: languages/seedprod-lite.php:10218
+#: languages/seedprod-lite.php:10260
 msgid "Roll In"
 msgstr ""
 
-#: languages/seedprod-lite.php:10221
+#: languages/seedprod-lite.php:10263
 msgid "Back In"
 msgstr ""
 
-#: languages/seedprod-lite.php:10224
+#: languages/seedprod-lite.php:10266
 msgid "Note: In the preview the animation is applied when you select it. On the live page the animation will be applied when the element is scrolled into view."
 msgstr ""
 
-#: languages/seedprod-lite.php:10227
+#: languages/seedprod-lite.php:10269
 msgid "Before Headline"
 msgstr ""
 
-#: languages/seedprod-lite.php:10230
+#: languages/seedprod-lite.php:10272
 msgid "After Headline"
 msgstr ""
 
-#: languages/seedprod-lite.php:10233
+#: languages/seedprod-lite.php:10275
 msgid "Highlighted"
 msgstr ""
 
-#: languages/seedprod-lite.php:10236
+#: languages/seedprod-lite.php:10278
 msgid "Curly"
 msgstr ""
 
-#: languages/seedprod-lite.php:10239
+#: languages/seedprod-lite.php:10281
 msgid "Double Underline"
 msgstr ""
 
-#: languages/seedprod-lite.php:10242
+#: languages/seedprod-lite.php:10284
 msgid "Underline Zigzag"
 msgstr ""
 
-#: languages/seedprod-lite.php:10245
+#: languages/seedprod-lite.php:10287
 msgid "Diagonal"
 msgstr ""
 
-#: languages/seedprod-lite.php:10248
+#: languages/seedprod-lite.php:10290
 msgid "Strikethrough"
 msgstr ""
 
-#: languages/seedprod-lite.php:10251
+#: languages/seedprod-lite.php:10293
 msgid "X"
 msgstr ""
 
-#: languages/seedprod-lite.php:10254
+#: languages/seedprod-lite.php:10296
 msgid "Typing"
 msgstr ""
 
-#: languages/seedprod-lite.php:10257
+#: languages/seedprod-lite.php:10299
 msgid "Clip"
 msgstr ""
 
-#: languages/seedprod-lite.php:10260
+#: languages/seedprod-lite.php:10302
 msgid "Roll"
 msgstr ""
 
-#: languages/seedprod-lite.php:10263
+#: languages/seedprod-lite.php:10305
 msgid "Light Speed"
 msgstr ""
 
-#: languages/seedprod-lite.php:10266
+#: languages/seedprod-lite.php:10308
 msgid "Slide Down"
 msgstr ""
 
-#: languages/seedprod-lite.php:10269
+#: languages/seedprod-lite.php:10311
 msgid "Infinite Loop"
 msgstr ""
 
-#: languages/seedprod-lite.php:10272
+#: languages/seedprod-lite.php:10314
 msgid "Duration (ms)"
 msgstr ""
 
-#: languages/seedprod-lite.php:10275
+#: languages/seedprod-lite.php:10317
 msgid "Delay (ms)"
 msgstr ""
 
-#: languages/seedprod-lite.php:10278
+#: languages/seedprod-lite.php:10320
 msgid "Stroke Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:10284
+#: languages/seedprod-lite.php:10326
 msgid "Description Font Size"
 msgstr ""
 
-#: languages/seedprod-lite.php:10287
+#: languages/seedprod-lite.php:10329
 msgid "Title Background"
 msgstr ""
 
-#: languages/seedprod-lite.php:10290
+#: languages/seedprod-lite.php:10332
 msgid "Dismiss Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:10293
+#: languages/seedprod-lite.php:10335
 msgid "Show Icon"
 msgstr ""
 
-#: languages/seedprod-lite.php:10296
+#: languages/seedprod-lite.php:10338
 msgid "Info"
 msgstr ""
 
-#: languages/seedprod-lite.php:10299
+#: languages/seedprod-lite.php:10341
 msgid "Success"
 msgstr ""
 
-#: languages/seedprod-lite.php:10302
+#: languages/seedprod-lite.php:10344
 msgid "Danger"
 msgstr ""
 
-#: languages/seedprod-lite.php:10305
+#: languages/seedprod-lite.php:10347
 msgid "Dismiss Button"
 msgstr ""
 
-#: languages/seedprod-lite.php:10308
+#: languages/seedprod-lite.php:10350
 msgid "Style 1"
 msgstr ""
 
-#: languages/seedprod-lite.php:10311
+#: languages/seedprod-lite.php:10353
 msgid "Style 2"
 msgstr ""
 
-#: languages/seedprod-lite.php:10314
+#: languages/seedprod-lite.php:10356
 msgid "Style 3"
 msgstr ""
 
-#: languages/seedprod-lite.php:10317
+#: languages/seedprod-lite.php:10359
 msgid "Style 4"
 msgstr ""
 
-#: languages/seedprod-lite.php:10320
+#: languages/seedprod-lite.php:10362
 msgid "Additional Information Preview Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:10323
+#: languages/seedprod-lite.php:10365
 msgid "Quantity Typography"
 msgstr ""
 
-#: languages/seedprod-lite.php:10326
+#: languages/seedprod-lite.php:10368
 msgid "Add To Cart Preview Not Available"
 msgstr ""
 
-#: languages/seedprod-lite.php:10332
+#: languages/seedprod-lite.php:10374
 msgid "Closed Icon Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:10335
+#: languages/seedprod-lite.php:10377
 msgid "Closed Icon"
 msgstr ""
 
-#: languages/seedprod-lite.php:10338
+#: languages/seedprod-lite.php:10380
 msgid "Open Icon Color"
 msgstr ""
 
-#: languages/seedprod-lite.php:10341
+#: languages/seedprod-lite.php:10383
 msgid "Open Icon"
 msgstr ""
 
-#: languages/seedprod-lite.php:10344
+#: languages/seedprod-lite.php:10386
 msgid "Accordion "
 msgstr ""
 

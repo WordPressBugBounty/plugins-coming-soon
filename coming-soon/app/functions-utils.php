@@ -2321,6 +2321,17 @@ add_filter( '_wp_post_revision_fields', 'seedprod_lite_wp_post_revision_fields',
  * @return array $fields List of fields after revision.
  */
 function seedprod_lite_wp_post_revision_fields( $fields, $post ) {
+	// A REST autosave sends only the fields in its request.
+	$post = wp_parse_args(
+		(array) $post,
+		array(
+			'post_title'            => '',
+			'post_content'          => '',
+			'post_content_filtered' => '',
+			'post_type'             => '',
+		)
+	);
+
 	if ( ! empty( $post['post_content_filtered'] ) && strpos( $post['post_content'], 'sp-page' ) !== false ) {
 		$fields['post_content_filtered'] = 'Content Filtered';
 		return $fields;

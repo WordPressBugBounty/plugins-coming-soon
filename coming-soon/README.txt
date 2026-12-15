@@ -3,9 +3,9 @@ Contributors: seedprod, smub
 Donate link: http://www.seedprod.com
 Tags: maintenance mode, coming soon page, landing page, website builder, page builder
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 6.20.13
+Stable tag: 6.20.14
 Text Domain: coming-soon
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -224,6 +224,14 @@ This is always a WordPress caching issue. Go to the caching plugin's settings pa
 == Upgrade Notice ==
 
 == Changelog ==
+
+= 6.20.14 =
+
+* Fixed - Improved the results of Edit image with AI.
+* Fixed - Template photos now load in Edit image with AI.
+* Fixed - Resolved PHP warnings during post autosave.
+* Tweak - Improved the usage tracking setting.
+* Tweak - Tested with WordPress 7.2.
 
 = 6.20.13 =
 

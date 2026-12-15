@@ -806,6 +806,16 @@ $seedprod_data = array(
 		}
 	}
 
+	$seedprod_data['wpvibe'] = array(
+		'active'       => is_plugin_active( 'vibe-ai/vibe-ai.php' ),
+		'installed'    => file_exists( WP_PLUGIN_DIR . '/vibe-ai/vibe-ai.php' ),
+		'can_activate' => current_user_can( 'activate_plugins' ),
+		'setup_url'    => admin_url( 'admin.php?page=vibe-ai' ),
+		'plugins_url'  => admin_url( 'plugins.php' ),
+		'url'          => 'https://wpvibe.ai/?utm_source=seedprod-plugin&utm_medium=ai-modal&utm_campaign=wpvibe-bridge&utm_content=',
+		'install_url'  => current_user_can( 'install_plugins' ) ? network_admin_url( 'plugin-install.php?s=WPVibe&tab=search&type=term' ) : '',
+	);
+
 	// Check if WooCommerce is active.
 	if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ), true ) ) {
 		$seedprod_data['wc_active'] = true;

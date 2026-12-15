@@ -145,6 +145,7 @@ img,video{max-width:100%;height:auto}
 .sp-w-6{width:1.5rem}
 .sp-w-8{width:2rem}
 .sp-w-8\/12{width:66.666667%}
+.sp-w-auto{width:auto}
 .sp-w-full{width:100%}
 .sp-max-w-full{max-width:100%}
 .sp-flex-1{flex:1 1 0}
@@ -179,6 +180,7 @@ img,video{max-width:100%;height:auto}
 .sp-justify-evenly{justify-content:space-evenly}
 .sp-justify-items-center{justify-items:center}
 .sp-gap-1{gap:.25rem}
+.sp-gap-1\.5{gap:.375rem}
 .sp-gap-2{gap:.5rem}
 .sp-gap-3{gap:.75rem}
 .sp-gap-4{gap:1rem}
@@ -202,6 +204,7 @@ img,video{max-width:100%;height:auto}
 .sp-rounded-tl-none{border-top-left-radius:0}
 .sp-rounded-tr-none{border-top-right-radius:0}
 .sp-border{border-width:1px}
+.sp-border-0{border-width:0}
 .sp-border-2{border-width:2px}
 .sp-border-b{border-bottom-width:1px}
 .sp-border-b-0{border-bottom-width:0}
