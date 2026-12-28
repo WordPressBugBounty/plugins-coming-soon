@@ -9,9 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return void
  */
 function seedprod_lite_post_type() {
-
-	// Enable UI for converted pages.
-	// but hide from admin menu.
 	$show_ui      = false;
 	$show_in_menu = false;
 

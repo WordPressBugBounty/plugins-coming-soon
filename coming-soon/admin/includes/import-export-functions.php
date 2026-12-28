@@ -104,18 +104,7 @@ function seedprod_lite_v2_validate_zip_upload( $file_key ) {
 	$source = $_FILES[ $file_key ]['tmp_name']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
 	$type = $_FILES[ $file_key ]['type']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
 
-	// Validate ZIP file type.
-	$accepted_types = array(
-		'application/zip',
-		'application/x-zip-compressed',
-		'multipart/x-zip',
-		'application/x-compressed',
-	);
-
-	$is_valid_type     = in_array( $type, $accepted_types, true );
-	$has_zip_extension = preg_match( '/\.zip$/i', $filename );
-
-	if ( ! $is_valid_type && ! $has_zip_extension ) {
+	if ( ! preg_match( '/\.zip$/iD', $filename ) ) {
 		wp_send_json_error( __( 'The file you are trying to upload is not a .zip file. Please try again.', 'coming-soon' ) );
 	}
 
@@ -127,7 +116,16 @@ function seedprod_lite_v2_validate_zip_upload( $file_key ) {
 }
 
 /**
- * Extract ZIP file with validation.
+ * Get a new random path in the uploads folder for a ZIP file that is being imported.
+ *
+ * @return string
+ */
+function seedprod_lite_v2_get_import_zip_path() {
+	return trailingslashit( wp_upload_dir()['basedir'] ) . 'seedprod-import-' . wp_generate_password( 20, false ) . '.zip';
+}
+
+/**
+ * Validate and extract a ZIP file, then delete it.
  *
  * @param string $zip_path   Path to ZIP file.
  * @param string $extract_to Directory to extract to.
@@ -138,20 +136,19 @@ function seedprod_lite_v2_extract_zip( $zip_path, $extract_to, $is_theme = true 
 	// Validate ZIP contents.
 	$validation = seedprod_lite_v2_validate_import_zip( $zip_path, $is_theme );
 	if ( is_wp_error( $validation ) ) {
+		wp_delete_file( $zip_path );
 		return $validation;
 	}
 
-	if ( ! class_exists( 'ZipArchive' ) ) {
-		return new WP_Error(
-			'zip_not_available',
-			__( 'ZipArchive class not available. Please contact your host to enable it.', 'coming-soon' )
-		);
-	}
-
-	$zip = new ZipArchive();
-	if ( true === $zip->open( $zip_path ) ) {
-		$zip->extractTo( $extract_to );
+	$zip    = new ZipArchive();
+	$opened = $zip->open( $zip_path );
+	if ( true === $opened ) {
+		$zip->extractTo( $extract_to, seedprod_lite_v2_get_importable_files( $zip ) );
 		$zip->close();
+	}
+	wp_delete_file( $zip_path );
+
+	if ( true === $opened ) {
 		return true;
 	}
 
@@ -159,7 +156,7 @@ function seedprod_lite_v2_extract_zip( $zip_path, $extract_to, $is_theme = true 
 }
 
 /**
- * Read JSON file with HTTP/filesystem fallback.
+ * Read a JSON file from disk, with an HTTP fallback.
  *
  * @param string $file_path Local file path.
  * @param string $url_path  Optional URL for HTTP attempt.
@@ -169,17 +166,19 @@ function seedprod_lite_v2_read_json_file( $file_path, $url_path = null ) {
 	global $wp_filesystem;
 	$json_data = null;
 
-	// Try HTTP first if URL provided.
-	if ( $url_path ) {
-		$response = wp_remote_get( $url_path, array( 'sslverify' => false ) );
+	if ( $wp_filesystem && $wp_filesystem->exists( $file_path ) ) {
+		$json_data = $wp_filesystem->get_contents( $file_path );
+	}
+
+	if ( ! $json_data && $url_path ) {
+		$own_host = wp_parse_url( $url_path, PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST );
+		$response = wp_remote_get(
+			$url_path,
+			array( 'sslverify' => $own_host ? apply_filters( 'https_local_ssl_verify', false, $url_path ) : true )
+		);
 		if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
 			$json_data = wp_remote_retrieve_body( $response );
 		}
-	}
-
-	// Fallback to direct filesystem reading.
-	if ( ! $json_data && $wp_filesystem && $wp_filesystem->exists( $file_path ) ) {
-		$json_data = $wp_filesystem->get_contents( $file_path );
 	}
 
 	if ( ! $json_data ) {
@@ -583,7 +582,6 @@ function seedprod_lite_v2_import_landing_pages() {
 	seedprod_lite_v2_init_filesystem();
 
 	if ( isset( $_FILES['seedprod_landing_files']['name'] ) ) {
-		$filename = wp_unslash( $_FILES['seedprod_landing_files']['name'] ); // phpcs:ignore
 		$source = $_FILES['seedprod_landing_files']['tmp_name']; // phpcs:ignore
 
 		// Setup directories
@@ -594,7 +592,7 @@ function seedprod_lite_v2_import_landing_pages() {
 		$filenoext       = basename( $filename_import, '.zip' );
 		$filenoext       = basename( $filenoext, '.ZIP' );
 		$targetdir       = $path . $filenoext;
-		$targetzip       = $path . $filename;
+		$targetzip       = seedprod_lite_v2_get_import_zip_path();
 		$target_url      = $path_baseurl . $filenoext;
 
 		// Remove existing import directory if exists
@@ -608,24 +606,12 @@ function seedprod_lite_v2_import_landing_pages() {
 
 		// phpcs:ignore Generic.PHP.ForbiddenFunctions.Found -- move_uploaded_file is required for handling HTTP file uploads securely.
 		if ( move_uploaded_file( $source, $targetzip ) ) {
-			// Validate zip contents
-			$validation_result = seedprod_lite_v2_validate_import_zip( $targetzip, false );
-			if ( is_wp_error( $validation_result ) ) {
-				wp_delete_file( $targetzip );
-				seedprod_lite_v2_recursive_rmdir( $targetdir );
-				wp_send_json_error( $validation_result->get_error_message() );
-			}
-
 			// Extract ZIP file
 			$extract_result = seedprod_lite_v2_extract_zip( $targetzip, $targetdir, false );
 			if ( is_wp_error( $extract_result ) ) {
-				wp_delete_file( $targetzip );
 				seedprod_lite_v2_recursive_rmdir( $targetdir );
 				wp_send_json_error( $extract_result->get_error_message() );
 			}
-
-			// Delete the zip file after extraction
-			wp_delete_file( $targetzip );
 
 			// Read and validate landing page data
 			$theme_json_path = $targetdir . '/export_page.json';
@@ -658,6 +644,7 @@ function seedprod_lite_v2_import_landing_pages() {
 
 			wp_send_json_success( array( 'warnings' => $warnings ) );
 		} else {
+			wp_delete_file( $targetzip );
 			$message = __( 'There was a problem with the upload. Please try again.', 'coming-soon' );
 			wp_send_json_error( $message );
 		}

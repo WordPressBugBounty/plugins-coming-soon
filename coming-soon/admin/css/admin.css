@@ -3605,6 +3605,56 @@ body.seedprod-modal-open {
 	display: block;
 }
 
+.seedprod-subscriber-views {
+	display: flex;
+	float: none;
+	align-items: center;
+	gap: 6px;
+	margin: calc(14px - var(--seedprod-spacing-xl)) 0 14px;
+	color: #a7aaad;
+}
+
+.seedprod-subscriber-views a {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	text-decoration: none;
+}
+
+.seedprod-subscriber-views-unverified {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.seedprod-subscriber-count-pill {
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	box-sizing: border-box;
+	border-radius: 9px;
+	background: #d63638;
+	color: #fff;
+	font-size: 11px;
+	line-height: 18px;
+	text-align: center;
+	font-weight: 600;
+}
+
+.seedprod-unverified-notice.notice {
+	margin: 0 0 14px;
+	padding: 4px 12px;
+	background: #f0f6fc;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #72aee6;
+	box-shadow: none;
+}
+
+.seedprod-unverified-notice.notice p {
+	margin: 6px 0;
+	padding: 0;
+}
+
 /* Search box */
 .seedprod-subscribers-search-box {
 	margin-bottom: var(--seedprod-spacing-lg);

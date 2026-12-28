@@ -675,6 +675,19 @@ if ( count( $seedprod_theme_parts ) > 0 ) {
 	}
 }
 
+if ( is_object( $seedprod_settings ) ) {
+	unset( $seedprod_settings->api_key );
+}
+
+if ( is_object( $seedprod_app_settings ) ) {
+	foreach ( array( 'google_places_app_key', 'yelp_app_api_key' ) as $seedprod_key_name ) {
+		$seedprod_app_settings->{ $seedprod_key_name . '_set' } = ! empty( $seedprod_app_settings->$seedprod_key_name );
+		if ( ! current_user_can( apply_filters( 'seedprod_save_app_settings_capability', 'manage_options' ) ) ) {
+			unset( $seedprod_app_settings->$seedprod_key_name );
+		}
+	}
+}
+
 $wp_getlocale = get_locale();
 $wp_getlocale = substr( $wp_getlocale, 0, 2 );
 ?>
@@ -704,6 +717,7 @@ $seedprod_data = array(
 	'expire_times'                        => seedprod_lite_get_expire_times(),
 	'roles'                               => seedprod_lite_get_roles(),
 	'my_ip'                               => seedprod_lite_get_ip(),
+	'my_remote_ip'                        => seedprod_lite_get_ip( true ),
 	'plugins_installed'                   => seedprod_lite_get_plugins_array(),
 	'giveaway_plugins_installed'          => seedprod_lite_get_giveaway_plugins_list(),
 	'form_plugins_installed'              => seedprod_lite_get_form_plugins_list(),
@@ -721,7 +735,7 @@ $seedprod_data = array(
 	'preview_link'                        => $preview_link,
 	'icons'                               => $icons,
 	'googlefonts'                         => $fonts,
-	'api_token'                           => $seedprod_api_token,
+	'has_api_token'                       => ! empty( $seedprod_api_token ),
 	'seedprod_user_id'                    => $seedprod_user_id,
 	'site_token'                          => $seedprod_site_token,
 	'license_key'                         => $license_key,
@@ -777,7 +791,7 @@ $seedprod_data = array(
 		'placeholder'   => sprintf( '<img src="%s" width="80px" alt="MyPayKit Logo"/>', esc_url( SEEDPROD_PLUGIN_URL . 'admin/images/plugin-mp.png' ) ),
 	);
 
-	if ( defined( 'MYPAYKIT_WEB_URL' ) ) {
+	if ( defined( 'MYPAYKIT_WEB_URL' ) && current_user_can( 'manage_options' ) ) {
 		// Check if get_option('mypaykit_site_token') & get_option('mypaykit_token') are available & not empty
 		if ( get_option( 'mypaykit_site_token' ) && get_option( 'mypaykit_token' ) ) {
 			$seedprod_data['mypaykit'] = array(

@@ -1409,6 +1409,7 @@
 			sortOrder: 'desc',
 			search: '',
 			pageFilter: 'all',
+			status: 'all',
 			chartInstance: null
 		};
 		
@@ -1444,6 +1445,18 @@
 			loadSubscribers();
 		});
 		
+		$('.seedprod-subscriber-views a').on('click', function(e) {
+			e.preventDefault();
+			subscribersTable.status = $(this).data('status');
+			subscribersTable.currentPage = 1;
+			$('.seedprod-subscriber-views a').removeClass('current').removeAttr('aria-current');
+			$(this).addClass('current').attr('aria-current', 'page');
+			$('.seedprod-unverified-notice').toggle(subscribersTable.status === 'unverified');
+			$('#seedprod-subscriber-bulk-action option[value="approve"]').prop({ hidden: subscribersTable.status !== 'unverified', disabled: subscribersTable.status !== 'unverified' });
+			$('#seedprod-subscriber-bulk-action').val('');
+			loadSubscribers();
+		});
+
 		// Filter functionality
 		$('#seedprod-subscriber-page-filter').on('change', function() {
 			subscribersTable.pageFilter = $(this).val();
@@ -1503,7 +1516,14 @@
 			
 			if (action === 'delete') {
 				deleteSubscribers(selectedIds);
+			} else if (action === 'approve') {
+				approveSubscribers(selectedIds);
 			}
+		});
+
+		$(document).on('click', '.seedprod-approve-subscriber', function(e) {
+			e.preventDefault();
+			approveSubscribers([$(this).data('id')]);
 		});
 		
 		// Individual delete actions
@@ -1561,12 +1581,16 @@
 					per_page: subscribersTable.perPage,
 					search: subscribersTable.search,
 					page_filter: subscribersTable.pageFilter,
+					status: subscribersTable.status,
 					sort_by: subscribersTable.sortBy,
 					sort_order: subscribersTable.sortOrder,
 					nonce: seedprod_admin.v2_nonce
 				},
 				success: function(response) {
-					if (response.success) {
+					if (response.success && !response.data.subscribers.length && subscribersTable.currentPage > 1) {
+						subscribersTable.currentPage = Math.max(1, Math.min(response.data.pages, subscribersTable.currentPage - 1));
+						loadSubscribers();
+					} else if (response.success) {
 						displaySubscribers(response.data);
 					} else {
 						$loading.html('<tr><td colspan="5" class="seedprod-error-message">' + seedprod_admin.strings.error + ': ' + (response.data || seedprod_admin.strings.subscriber_load_error || 'Could not load subscribers.') + '</td></tr>');
@@ -1592,14 +1616,19 @@
 					html += '<td class="column-name">' + escapeHtml(subscriber.name) + '</td>';
 					html += '<td class="column-created">' + subscriber.created + '</td>';
 					html += '<td class="column-actions">';
+					if (subscribersTable.status === 'unverified') {
+						html += '<button type="button" class="button button-small button-primary seedprod-approve-subscriber" data-id="' + subscriber.id + '">' + (seedprod_admin.strings.approve || 'Approve') + '</button> ';
+					}
 					html += '<button type="button" class="button button-small seedprod-delete-subscriber" data-id="' + subscriber.id + '">' + (seedprod_admin.strings.delete || 'Delete') + '</button>';
 					html += '</td>';
 					html += '</tr>';
 				});
+			} else if (subscribersTable.status === 'unverified') {
+				html += '<tr class="no-items"><td class="colspanchange" colspan="5">' + escapeHtml(seedprod_admin.strings.subscriber_none_unverified || 'No unverified sign-ups.') + '</td></tr>';
 			}
 			
 			// Add OptinMonster promo row if not active
-			if (window.seedprodOptinMonster && !window.seedprodOptinMonster.active) {
+			if (subscribersTable.status === 'all' && window.seedprodOptinMonster && !window.seedprodOptinMonster.active) {
 				html += '<tr class="seedprod-optinmonster-row">';
 				html += '<td class="column-cb"></td>'; // Empty checkbox column
 				html += '<td class="column-email" colspan="2">';
@@ -1622,9 +1651,15 @@
 			}
 			
 			$('#seedprod-subscribers-list').html(html);
+			$('#seedprod-subscriber-select-all, .seedprod-subscriber-select-all-bottom').prop('checked', false);
 			
 			// Update count
 			$('#seedprod-subscriber-count').text(data.total);
+			if (data.counts) {
+				$('#seedprod-subscriber-count-all').text(Number(data.counts.all).toLocaleString());
+				$('#seedprod-subscriber-count-unverified').text(Number(data.counts.unverified).toLocaleString()).toggle(data.counts.unverified > 0);
+				$('.seedprod-subscriber-views-unverified').toggle(data.counts.unverified > 0 || subscribersTable.status === 'unverified');
+			}
 			
 			// Update pagination
 			updatePagination(data);
@@ -1711,14 +1746,37 @@
 				},
 				success: function(response) {
 					if (response.success) {
-						showNotice($('.seedprod-dashboard-container'), 'success', response.data.message || seedprod_admin.strings.subscriber_delete_success);
+						showNotice(response.data.message || seedprod_admin.strings.subscriber_delete_success, 'success');
 						loadSubscribers(); // Reload table
 					} else {
-						showNotice($('.seedprod-dashboard-container'), 'error', response.data || seedprod_admin.strings.subscriber_error);
+						showNotice(response.data || seedprod_admin.strings.subscriber_error, 'error');
 					}
 				},
 				error: function() {
-					showNotice($('.seedprod-dashboard-container'), 'error', seedprod_admin.strings.subscriber_error);
+					showNotice(seedprod_admin.strings.subscriber_error, 'error');
+				}
+			});
+		}
+		
+		function approveSubscribers(ids) {
+			$.ajax({
+				url: seedprod_admin.ajax_url,
+				type: 'POST',
+				data: {
+					action: 'seedprod_lite_v2_approve_subscribers',
+					ids: ids,
+					nonce: seedprod_admin.v2_nonce
+				},
+				success: function(response) {
+					if (response.success) {
+						showNotice(response.data.message, 'success');
+						loadSubscribers();
+					} else {
+						showNotice(response.data || seedprod_admin.strings.subscriber_error, 'error');
+					}
+				},
+				error: function() {
+					showNotice(seedprod_admin.strings.subscriber_error, 'error');
 				}
 			});
 		}
@@ -1738,6 +1796,7 @@
 				data: {
 					action: 'seedprod_lite_v2_export_subscribers',
 					page_filter: subscribersTable.pageFilter,
+					status: subscribersTable.status,
 					nonce: seedprod_admin.v2_nonce
 				},
 				success: function(response) {
@@ -1755,14 +1814,14 @@
 						document.body.removeChild(a);
 						window.URL.revokeObjectURL(url);
 						
-						showNotice($('.seedprod-dashboard-container'), 'success', response.data.message || seedprod_admin.strings.subscriber_export_success);
+						showNotice(response.data.message || seedprod_admin.strings.subscriber_export_success, 'success');
 					} else {
-						showNotice($('.seedprod-dashboard-container'), 'error', response.data || seedprod_admin.strings.template_import_error);
+						showNotice(response.data || seedprod_admin.strings.template_import_error, 'error');
 					}
 				},
 				error: function() {
 					$button.prop('disabled', false).text(originalText);
-					showNotice($('.seedprod-dashboard-container'), 'error', seedprod_admin.strings.template_import_error);
+					showNotice(seedprod_admin.strings.template_import_error, 'error');
 				}
 			});
 		}

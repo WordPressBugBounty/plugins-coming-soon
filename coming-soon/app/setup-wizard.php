@@ -158,7 +158,7 @@ function seedprod_lite_complete_setup_wizard() {
 				}
 			}
 
-			$id = wp_insert_post(
+			$id = seedprod_lite_save_post_with_settings(
 				array(
 					'comment_status'        => 'closed',
 					'ping_status'           => 'closed',

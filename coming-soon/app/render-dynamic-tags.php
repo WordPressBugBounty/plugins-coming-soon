@@ -291,15 +291,7 @@ function seedprod_lite_get_user_info( $type = '', $meta_key = '', $fallback = ''
 
 	$value = '';
 
-	// Get usermeta.
-	$disallowed_meta = array(
-		'user_pass',
-		'pass',
-		'activation_key',
-		'user_activation_key',
-	);
-
-	if ( in_array( $type, $disallowed_meta, true ) ) {
+	if ( ! seedprod_lite_is_printable_user_key( $type ) || ! seedprod_lite_is_printable_user_key( $meta_key ) ) {
 		return wp_kses_post( $fallback );
 	}
 
@@ -337,6 +329,10 @@ function seedprod_lite_get_user_info( $type = '', $meta_key = '', $fallback = ''
 				}
 			}
 			break;
+	}
+
+	if ( ! is_scalar( $value ) ) {
+		$value = '';
 	}
 
 	// Fallback if value is empty.

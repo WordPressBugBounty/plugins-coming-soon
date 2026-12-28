@@ -27,9 +27,10 @@ function seedprod_lite_save_settings() {
 				wp_send_json_error( null, 400 );
 			}
 
-			$s_clean = array(
-				'api_key' => isset( $s->api_key ) ? sanitize_text_field( $s->api_key ) : '',
-			);
+			$s_clean = array();
+			if ( isset( $s->api_key ) ) {
+				$s_clean['api_key'] = sanitize_text_field( $s->api_key );
+			}
 			foreach ( array( 'enable_coming_soon_mode', 'enable_maintenance_mode', 'enable_login_mode', 'enable_404_mode' ) as $flag ) {
 				$value            = isset( $s->$flag ) && is_scalar( $s->$flag ) ? trim( sanitize_text_field( (string) $s->$flag ) ) : '';
 				$s_clean[ $flag ] = '' !== $value && 'false' !== $value && '0' !== $value;

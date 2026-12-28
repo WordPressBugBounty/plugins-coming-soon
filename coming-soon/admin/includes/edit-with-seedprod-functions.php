@@ -791,11 +791,10 @@ function seedprod_lite_v2_get_redirect_url() {
 					$existing_data['document']['sections'][0]['rows'][0]['cols'][0]['blocks'][] = $html_block;
 
 					// Save updated template data.
-					// Use wp_slash to prevent wp_update_post from stripping slashes that wp_json_encode adds.
-					wp_update_post(
+					seedprod_lite_save_post_with_settings(
 						array(
 							'ID'                    => $post_id,
-							'post_content_filtered' => wp_slash( wp_json_encode( $existing_data ) ),
+							'post_content_filtered' => wp_json_encode( $existing_data ),
 						)
 					);
 				}
@@ -861,7 +860,7 @@ function seedprod_lite_v2_get_redirect_url() {
 		$post = get_post( $post_id );
 
 		// Load basic template (same as builder.php does).
-		require_once SEEDPROD_PLUGIN_PATH . 'resources/data-templates/basic-page.php';
+		require SEEDPROD_PLUGIN_PATH . 'resources/data-templates/basic-page.php';
 		$settings                            = json_decode( $seedprod_basic_lpage, true );
 		$settings['page_type']               = 'post'; // Set to 'post' for theme pages.
 		$settings['from_edit_with_seedprod'] = true;
@@ -887,11 +886,10 @@ function seedprod_lite_v2_get_redirect_url() {
 		}
 
 		// Save template data to post_content_filtered.
-		// Use wp_slash to prevent wp_update_post from stripping slashes that wp_json_encode adds.
-		wp_update_post(
+		seedprod_lite_save_post_with_settings(
 			array(
 				'ID'                    => $post_id,
-				'post_content_filtered' => wp_slash( wp_json_encode( $settings ) ),
+				'post_content_filtered' => wp_json_encode( $settings ),
 			)
 		);
 
@@ -953,7 +951,7 @@ function seedprod_lite_v2_remove_post() {
 		$decoded = json_decode( $post_content_filtered, true );
 		if ( is_array( $decoded ) && isset( $decoded['template_id'] ) ) {
 			update_post_meta( $post_id, '_seedprod_removed_settings', wp_slash( $post_content_filtered ) );
-			wp_update_post(
+			seedprod_lite_save_post_with_settings(
 				array(
 					'ID'                    => $post_id,
 					'post_content_filtered' => '',

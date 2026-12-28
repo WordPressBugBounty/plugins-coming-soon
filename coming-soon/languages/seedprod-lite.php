@@ -1121,6 +1121,9 @@ $generated_i18n_strings = array(
 	// Reference: src/views/SettingsDomain.vue
 	__( 'Please enter a valid URL that will be pointed to this landing page, such as', 'coming-soon' ),
 
+	// Reference: src/views/SettingsConnect-Pro.vue
+	__( 'Ask an administrator to manage email integrations.', 'coming-soon' ),
+
 	// Reference: src/views/SettingsAnalytics.vue
 	__( 'Your Analytics settings are being managed by:', 'coming-soon' ),
 
@@ -1273,6 +1276,9 @@ $generated_i18n_strings = array(
 	// Reference: src/views/SettingsAccess-Pro.vue
 	// Reference: src/views/SettingsAccess-Lite.vue
 	__( 'One IP Address per line', 'coming-soon' ),
+
+	// Reference: src/views/SettingsAccess-Pro.vue
+	__( 'Only Allow REMOTE_ADDR header for checking IP.', 'coming-soon' ),
 
 	// Reference: src/views/SettingsAccess-Pro.vue
 	// Reference: src/views/SettingsAccess-Lite.vue
@@ -2116,10 +2122,8 @@ $generated_i18n_strings = array(
 	__( 'Section Copied.', 'coming-soon' ),
 
 	// Reference: src/mixins/helpers.js
-	// Reference: src/mixins/helpers.js
 	__( 'Upgrade to PRO', 'coming-soon' ),
 
-	// Reference: src/mixins/helpers.js
 	// Reference: src/mixins/helpers.js
 	__( 'Increase traffic, engagement, and get more email subscribers. Click below to learn more about all our awesome features.', 'coming-soon' ),
 
@@ -2134,15 +2138,6 @@ $generated_i18n_strings = array(
 
 	// Reference: src/mixins/helpers.js
 	__( '<strong>Bonus:</strong>&nbsp;SeedProd Lite users get a discount off the regular price, automatically applied at checkout.', 'coming-soon' ),
-
-	// Reference: src/mixins/helpers.js
-	__( 'Upgrade to Unlock ', 'coming-soon' ),
-
-	// Reference: src/mixins/helpers.js
-	__( ' feature is not available on your plan. Please upgrade your plan to unlock this feature and more!', 'coming-soon' ),
-
-	// Reference: src/mixins/helpers.js
-	__( 'Upgrade with just a click of a button!', 'coming-soon' ),
 
 	// Reference: src/components/WpWidgetBlockOptions.vue
 	// Reference: src/components/ProductGalleryImagesOptions.vue
@@ -10383,6 +10378,15 @@ page plugin.', 'coming-soon' ),
 	__( 'Open Icon', 'coming-soon' ),
 
 	// Reference: src/components/AccordionOptions.vue
-	__( 'Accordion ', 'coming-soon' )
+	__( 'Accordion ', 'coming-soon' ),
+
+	// Reference: src/components/AICreditsCTABuilder.vue
+	__( 'You have no AI credits', 'coming-soon' ),
+
+	// Reference: src/components/AICreditsCTABuilder.vue
+	__( 'Get AI credits in your SeedProd account to keep using AI text and images.', 'coming-soon' ),
+
+	// Reference: src/components/AICreditsCTABuilder.vue
+	__( 'Get AI Credits', 'coming-soon' )
 );
 /* THIS IS THE END OF THE GENERATED FILE */

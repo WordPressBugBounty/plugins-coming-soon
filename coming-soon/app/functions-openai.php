@@ -332,9 +332,9 @@ function seedprod_lite_load_image_bytes( $image_url ) {
 	$max_bytes  = 7 * 1024 * 1024; // ~7MB binary leaves headroom under the worker's 10MB base64 cap.
 	$upload_dir = wp_upload_dir();
 	$is_local   = 0 === strpos( $image_url, $upload_dir['baseurl'] );
-	$local_path = $is_local ? str_replace( $upload_dir['baseurl'], $upload_dir['basedir'], $image_url ) : '';
+	$local_path = $is_local ? realpath( str_replace( $upload_dir['baseurl'], $upload_dir['basedir'], $image_url ) ) : false;
 
-	if ( $is_local && file_exists( $local_path ) ) {
+	if ( $local_path && 0 === strpos( $local_path, realpath( $upload_dir['basedir'] ) . DIRECTORY_SEPARATOR ) ) {
 		if ( filesize( $local_path ) > $max_bytes ) {
 			return false;
 		}

@@ -5,7 +5,7 @@ Tags: maintenance mode, coming soon page, landing page, website builder, page bu
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 6.20.14
+Stable tag: 6.20.15
 Text Domain: coming-soon
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -224,6 +224,17 @@ This is always a WordPress caching issue. Go to the caching plugin's settings pa
 == Upgrade Notice ==
 
 == Changelog ==
+
+= 6.20.15 =
+
+* Added - Pro: Unverified sign-ups now have their own view in Subscribers.
+* Added - Pro: New Access by IP option for stricter visitor IP checks.
+* Fixed - Pro: Improved how Include and Exclude URLs match your pages.
+* Fixed - Pro: Improved optin forms on imported landing pages.
+* Fixed - Pro: Improved the message when you have no AI credits.
+* Fixed - Resolved PHP warnings in page revisions and template parts.
+* Fixed - Improved security in the builder and for theme and page imports.
+* Tweak - Improved content privacy while coming soon or maintenance mode is on.
 
 = 6.20.14 =
 

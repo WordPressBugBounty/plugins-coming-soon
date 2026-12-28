@@ -777,6 +777,8 @@ function seedprod_lite_v2_install_plugin() {
 			wp_send_json_error( __( 'Plugin verification failed. The installed plugin was removed.', 'coming-soon' ) );
 		}
 
+		seedprod_lite_set_wp_mail_smtp_source( $plugin_file );
+
 		// Clear any output before sending success.
 		ob_clean();
 		@ini_set( 'display_errors', $display_errors ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged,WordPress.PHP.IniSet.display_errors_Blacklisted -- Restore error display setting after plugin installation.
@@ -821,7 +823,8 @@ function seedprod_lite_v2_activate_plugin() {
 		wp_send_json_error( __( 'Plugin slug required.', 'coming-soon' ) );
 	}
 
-	$plugin   = sanitize_text_field( wp_unslash( $_POST['plugin'] ) );
+	$plugin = sanitize_text_field( wp_unslash( $_POST['plugin'] ) );
+	seedprod_lite_set_wp_mail_smtp_source( $plugin );
 	$activate = activate_plugin( $plugin, '', false, true );
 
 	// Clear any output before sending response.

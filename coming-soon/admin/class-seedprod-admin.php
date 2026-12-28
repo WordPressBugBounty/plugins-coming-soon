@@ -160,6 +160,7 @@ class SeedProd_Lite_Admin {
 		// Subscribers (V2 - new admin system).
 		add_action( 'wp_ajax_seedprod_lite_v2_get_subscribers_datatable', 'seedprod_lite_v2_get_subscribers_datatable' );
 		add_action( 'wp_ajax_seedprod_lite_v2_delete_subscribers', 'seedprod_lite_v2_delete_subscribers' );
+		add_action( 'wp_ajax_seedprod_lite_v2_approve_subscribers', 'seedprod_lite_v2_approve_subscribers' );
 		add_action( 'wp_ajax_seedprod_lite_v2_export_subscribers', 'seedprod_lite_v2_export_subscribers' );
 
 		// Templates (V2 - new admin system).
@@ -387,6 +388,8 @@ class SeedProd_Lite_Admin {
 						'subscriber_delete_success'     => __( 'Subscribers deleted successfully.', 'coming-soon' ),
 						'subscriber_export_success'     => __( 'Subscribers exported successfully.', 'coming-soon' ),
 						'subscriber_no_selection'       => __( 'Please select at least one subscriber.', 'coming-soon' ),
+						'subscriber_none_unverified'    => __( 'No unverified sign-ups.', 'coming-soon' ),
+						'approve'                       => __( 'Approve', 'coming-soon' ),
 						'subscriber_error'              => __( 'An error occurred while managing subscribers.', 'coming-soon' ),
 						'loading'                       => __( 'Loading...', 'coming-soon' ),
 						'search_placeholder'            => __( 'Search subscribers...', 'coming-soon' ),

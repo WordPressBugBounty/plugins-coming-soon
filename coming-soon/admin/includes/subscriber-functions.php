@@ -11,6 +11,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * SQL condition that selects the subscribers of one view.
+ *
+ * @since 6.20.15
+ *
+ * @param string $status The view. Use 'unverified' for sign-ups that wait for approval. Any other value selects All.
+ * @return string
+ */
+function seedprod_lite_v2_subscriber_status_sql( $status ) {
+	$flag = "'{\"seedprod_unverified\":1}'";
+	return 'unverified' === $status ? "meta = $flag" : "( meta IS NULL OR meta <> $flag )";
+}
+
+/**
+ * Read the subscriber view that the request asks for.
+ *
+ * @since 6.20.15
+ *
+ * @return string 'unverified' or 'all'.
+ */
+function seedprod_lite_v2_subscriber_status() {
+	return isset( $_POST['status'] ) && 'unverified' === $_POST['status'] ? 'unverified' : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The caller checks the nonce.
+}
+
+/**
  * Get subscribers datatable for V2 admin
  *
  * @return void
@@ -34,7 +58,8 @@ function seedprod_lite_v2_get_subscribers_datatable() {
 		$sort_order = isset( $_POST['sort_order'] ) && in_array( strtoupper( wp_unslash( $_POST['sort_order'] ) ), array( 'ASC', 'DESC' ), true ) ? strtoupper( wp_unslash( $_POST['sort_order'] ) ) : 'DESC';
 
 		// Build query.
-		$where_clauses = array( '1=1' );
+		$status        = seedprod_lite_v2_subscriber_status();
+		$where_clauses = array( seedprod_lite_v2_subscriber_status_sql( $status ) );
 
 		if ( ! empty( $search ) ) {
 			$where_clauses[] = $wpdb->prepare( '(email LIKE %s OR fname LIKE %s OR lname LIKE %s)', '%' . $wpdb->esc_like( $search ) . '%', '%' . $wpdb->esc_like( $search ) . '%', '%' . $wpdb->esc_like( $search ) . '%' );
@@ -92,6 +117,8 @@ function seedprod_lite_v2_get_subscribers_datatable() {
 		// Get chart data for last 7 days.
 		$chart_data = seedprod_lite_v2_get_subscriber_chart_data( $page_filter );
 
+		$stats = seedprod_lite_v2_get_subscriber_stats();
+
 		wp_send_json_success(
 			array(
 				'subscribers'  => $subscribers,
@@ -101,6 +128,11 @@ function seedprod_lite_v2_get_subscribers_datatable() {
 				'per_page'     => $per_page,
 				'chart_data'   => $chart_data,
 				'page_list'    => $pages,
+				'status'       => $status,
+				'counts'       => array(
+					'all'        => $stats['total'],
+					'unverified' => $stats['unverified'],
+				),
 			)
 		);
 	}
@@ -229,11 +261,9 @@ function seedprod_lite_v2_get_subscriber_chart_data( $page_filter = 'all' ) {
 	global $wpdb;
 	$tablename = $wpdb->prefix . 'csp3_subscribers';
 
-	$where = '';
+	$where = ' WHERE ' . seedprod_lite_v2_subscriber_status_sql( 'all' ) . ' AND';
 	if ( 'all' !== $page_filter && ! empty( $page_filter ) ) {
-		$where = $wpdb->prepare( ' WHERE page_uuid = %s AND', $page_filter );
-	} else {
-		$where = ' WHERE';
+		$where .= $wpdb->prepare( ' page_uuid = %s AND', $page_filter );
 	}
 
 	// Get last 7 days of data.
@@ -322,6 +352,54 @@ function seedprod_lite_v2_delete_subscribers() {
 }
 
 /**
+ * Move unverified subscribers to All
+ *
+ * @since 6.20.15
+ *
+ * @return void
+ */
+function seedprod_lite_v2_approve_subscribers() {
+	if ( check_ajax_referer( 'seedprod_v2_nonce', 'nonce', false ) ) {
+		if ( ! current_user_can( apply_filters( 'seedprod_delete_subscriber_capability', 'list_users' ) ) ) {
+			wp_send_json_error( __( 'You do not have permission to approve subscribers.', 'coming-soon' ) );
+		}
+
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated as integers with array_map('intval') below.
+		$ids = isset( $_POST['ids'] ) ? array_filter( array_map( 'intval', (array) wp_unslash( $_POST['ids'] ) ) ) : array();
+
+		if ( empty( $ids ) ) {
+			wp_send_json_error( __( 'No subscribers selected.', 'coming-soon' ) );
+		}
+
+		global $wpdb;
+		$tablename = $wpdb->prefix . 'csp3_subscribers';
+		$format    = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- $format is placeholders string, custom table update.
+		$where  = $wpdb->prepare( "id IN ($format) AND ", $ids ) . seedprod_lite_v2_subscriber_status_sql( 'unverified' );
+		$rows   = $wpdb->get_results( "SELECT email, page_id, page_uuid, ip, fname, lname, optin_confirm FROM $tablename WHERE $where", ARRAY_A );
+		$result = $wpdb->query( "UPDATE $tablename SET meta = NULL WHERE $where" );
+		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		if ( false !== $result ) {
+			foreach ( $rows as $row ) {
+				do_action( 'seedprod_add_subscriber', $row );
+			}
+			wp_send_json_success(
+				array(
+					'approved' => $result,
+					/* translators: %d: number of subscribers approved */
+					'message'  => sprintf( _n( '%d subscriber approved.', '%d subscribers approved.', $result, 'coming-soon' ), $result ),
+				)
+			);
+		} else {
+			wp_send_json_error( __( 'Failed to approve subscribers.', 'coming-soon' ) );
+		}
+	}
+	wp_send_json_error();
+}
+
+/**
  * Export subscribers to CSV V2
  *
  * @return void
@@ -338,9 +416,9 @@ function seedprod_lite_v2_export_subscribers() {
 		$tablename = $wpdb->prefix . 'csp3_subscribers';
 
 		// Build query.
-		$where_sql = '1=1';
+		$where_sql = seedprod_lite_v2_subscriber_status_sql( seedprod_lite_v2_subscriber_status() );
 		if ( 'all' !== $page_filter && ! empty( $page_filter ) ) {
-			$where_sql = $wpdb->prepare( 'page_uuid = %s', $page_filter );
+			$where_sql .= $wpdb->prepare( ' AND page_uuid = %s', $page_filter );
 		}
 
 		// Get subscribers.
@@ -390,22 +468,25 @@ function seedprod_lite_v2_export_subscribers() {
 function seedprod_lite_v2_get_subscriber_stats() {
 	global $wpdb;
 	$tablename = $wpdb->prefix . 'csp3_subscribers';
+	$verified  = seedprod_lite_v2_subscriber_status_sql( 'all' );
 
+	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table query with fixed conditions, stats not cached.
 	// Get total subscribers.
-	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table query, stats not cached.
-	$total = $wpdb->get_var( "SELECT COUNT(*) FROM $tablename" );
+	$total = $wpdb->get_var( "SELECT COUNT(*) FROM $tablename WHERE $verified" );
 
 	// Get subscribers from last 7 days.
-	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table query, stats not cached.
-	$recent = $wpdb->get_var( "SELECT COUNT(*) FROM $tablename WHERE created >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)" );
+	$recent = $wpdb->get_var( "SELECT COUNT(*) FROM $tablename WHERE $verified AND created >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)" );
 
 	// Get subscribers from last 30 days.
-	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table query, stats not cached.
-	$monthly = $wpdb->get_var( "SELECT COUNT(*) FROM $tablename WHERE created >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)" );
+	$monthly = $wpdb->get_var( "SELECT COUNT(*) FROM $tablename WHERE $verified AND created >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)" );
+
+	$unverified = $wpdb->get_var( "SELECT COUNT(*) FROM $tablename WHERE " . seedprod_lite_v2_subscriber_status_sql( 'unverified' ) );
+	// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 
 	return array(
-		'total'   => intval( $total ),
-		'recent'  => intval( $recent ),
-		'monthly' => intval( $monthly ),
+		'total'      => intval( $total ),
+		'recent'     => intval( $recent ),
+		'monthly'    => intval( $monthly ),
+		'unverified' => intval( $unverified ),
 	);
 }

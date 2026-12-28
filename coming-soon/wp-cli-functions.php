@@ -117,7 +117,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 
 			$source = ! empty( $theme_url ) ? $theme_url : '';
 
-			$file_import_url_json = wp_remote_get( $source, array( 'sslverify' => false ) );
+			$file_import_url_json = wp_remote_get( $source );
 			if ( is_wp_error( $file_import_url_json ) ) {
 				$error_code    = wp_remote_retrieve_response_code( $file_import_url_json );
 				$error_message = wp_remote_retrieve_response_message( $file_import_url_json );
@@ -153,7 +153,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				$filenoext = basename( $filenoext, '.ZIP' ); // absolute path to the directory where zipper.php is in (when uppercase).
 
 				$targetdir  = $path . $filenoext; // target directory.
-				$targetzip  = $path . $filename; // target zip file.
+				$targetzip  = seedprod_lite_v2_get_import_zip_path(); // target zip file.
 				$target_url = $path_baseurl . $filenoext;
 
 				if ( is_dir( $targetdir ) ) {
@@ -164,8 +164,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- WP_Filesystem may not be initialized in CLI context.
 				if ( file_put_contents( $targetzip, $file_import_url_json['body'] ) ) {
 					$extract_result = seedprod_lite_v2_extract_zip( $targetzip, $targetdir, false );
-					wp_delete_file( $targetzip );
 					if ( is_wp_error( $extract_result ) ) {
+						seedprod_lite_v2_recursive_rmdir( $targetdir );
 						return array( 'error' => $extract_result->get_error_message() );
 					}
 
@@ -173,15 +173,18 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 					$theme_json_data_url = $target_url . '/export_page.json';
 
 					if ( ! file_exists( $theme_json_data ) ) {
+						seedprod_lite_v2_recursive_rmdir( $targetdir );
 						return array( 'error' => 'The ZIP did not contain export_page.json.' );
 					}
 
 					$data = seedprod_lite_v2_read_json_file( $theme_json_data, $theme_json_data_url );
 					if ( is_wp_error( $data ) ) {
+						seedprod_lite_v2_recursive_rmdir( $targetdir );
 						return array( 'error' => $data->get_error_message() );
 					}
 
 					if ( ! empty( $data->type ) && 'landing-page' !== $data->type ) {
+						seedprod_lite_v2_recursive_rmdir( $targetdir );
 						return array( 'error' => 'This does not appear to be a SeedProd landing page.' );
 					}
 
@@ -191,6 +194,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 
 					return $import_result;
 				} else {
+					wp_delete_file( $targetzip );
 					return array( 'error' => 'There was a problem with the upload. Please try again.' );
 				}
 			} else {

@@ -62,7 +62,6 @@ function seedprod_lite_v2_get_system_info() {
 	$request['cmd'] = '_notify-validate';
 
 	$params = array(
-		'sslverify' => false,
 		'timeout'   => 60,
 		'body'      => $request,
 	);

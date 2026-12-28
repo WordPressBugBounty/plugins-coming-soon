@@ -179,7 +179,7 @@ $tabs_array = array(
 										<label for="seedprod-google-places-key"><?php esc_html_e( 'Google Places API Key', 'coming-soon' ); ?></label>
 									</th>
 									<td>
-										<?php $google_key = ! empty( $app_settings['google_places_app_key'] ) ? $app_settings['google_places_app_key'] : ''; ?>
+										<?php $google_key = ! empty( $app_settings['google_places_app_key'] ) && current_user_can( apply_filters( 'seedprod_save_app_settings_capability', 'manage_options' ) ) ? $app_settings['google_places_app_key'] : ''; ?>
 										<input type="text" 
 												id="seedprod-google-places-key" 
 												name="seedprod_google_places_key" 
@@ -192,7 +192,7 @@ $tabs_array = array(
 										<label for="seedprod-yelp-api-key"><?php esc_html_e( 'Yelp API Key', 'coming-soon' ); ?></label>
 									</th>
 									<td>
-										<?php $yelp_key = ! empty( $app_settings['yelp_app_api_key'] ) ? $app_settings['yelp_app_api_key'] : ''; ?>
+										<?php $yelp_key = ! empty( $app_settings['yelp_app_api_key'] ) && current_user_can( apply_filters( 'seedprod_save_app_settings_capability', 'manage_options' ) ) ? $app_settings['yelp_app_api_key'] : ''; ?>
 										<input type="text" 
 												id="seedprod-yelp-api-key" 
 												name="seedprod_yelp_api_key" 
@@ -388,7 +388,7 @@ $tabs_array = array(
 					<div class="seedprod-subscribers-header">
 						<h2><?php esc_html_e( 'Subscribers Overview', 'coming-soon' ); ?></h2>
 						
-						<?php if ( $stats['total'] > 0 ) : ?>
+						<?php if ( $stats['total'] + $stats['unverified'] > 0 ) : ?>
 						<div class="seedprod-subscribers-controls">
 							<button type="button" class="button seedprod-button-secondary" id="seedprod-export-subscribers">
 								<span class="dashicons dashicons-download"></span>
@@ -407,7 +407,26 @@ $tabs_array = array(
 					<?php endif; ?>
 					</div>
 					
-					<?php if ( $stats['total'] > 0 ) : ?>
+					<?php if ( $stats['total'] + $stats['unverified'] > 0 ) : ?>
+					<div class="subsubsub seedprod-subscriber-views">
+						<a href="#" data-status="all" class="current" aria-current="page">
+							<?php esc_html_e( 'All', 'coming-soon' ); ?>
+							<span class="count">(<span id="seedprod-subscriber-count-all"><?php echo esc_html( number_format_i18n( $stats['total'] ) ); ?></span>)</span>
+						</a>
+						<span class="seedprod-subscriber-views-unverified"<?php echo $stats['unverified'] > 0 ? '' : ' style="display: none;"'; ?>>
+							<span class="seedprod-subscriber-views-separator" aria-hidden="true">|</span>
+							<a href="#" data-status="unverified">
+								<?php esc_html_e( 'Unverified', 'coming-soon' ); ?>
+								<span class="seedprod-subscriber-count-pill" id="seedprod-subscriber-count-unverified"><?php echo esc_html( number_format_i18n( $stats['unverified'] ) ); ?></span>
+							</a>
+						</span>
+					</div>
+
+					<div class="notice notice-info notice-alt inline seedprod-unverified-notice" style="display: none;">
+						<p><?php esc_html_e( "These sign-ups came from a form with reCAPTCHA but didn't pass the check. Most are spam. Some may be real visitors who loaded an old cached copy of your page. Approve the ones you recognize as real and they move to All. Until then, they stay out of All and its CSV export.", 'coming-soon' ); ?></p>
+						<p><?php esc_html_e( 'To stop real visitors landing here, clear your page cache.', 'coming-soon' ); ?></p>
+					</div>
+
 					<!-- Search Box -->
 					<div class="seedprod-subscribers-search-box">
 						<input type="text" 
@@ -476,6 +495,7 @@ $tabs_array = array(
 						<div class="alignleft actions bulkactions">
 							<select id="seedprod-subscriber-bulk-action">
 								<option value=""><?php esc_html_e( 'Bulk Actions', 'coming-soon' ); ?></option>
+								<option value="approve" hidden disabled><?php esc_html_e( 'Approve', 'coming-soon' ); ?></option>
 								<option value="delete"><?php esc_html_e( 'Delete', 'coming-soon' ); ?></option>
 							</select>
 							<button type="button" class="button action" id="seedprod-subscriber-bulk-apply">

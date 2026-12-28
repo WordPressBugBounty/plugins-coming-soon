@@ -77,6 +77,7 @@ function seedprod_lite_install_addon() {
 		wp_cache_flush();
 		if ( $installer->plugin_info() ) {
 			$plugin_basename = $installer->plugin_info();
+			seedprod_lite_set_wp_mail_smtp_source( $plugin_basename );
 			echo wp_json_encode( array( 'plugin' => $plugin_basename ) );
 			wp_die();
 		}
@@ -141,7 +142,8 @@ function seedprod_lite_activate_addon() {
 				$type = sanitize_key( wp_unslash( $_POST['type'] ) );
 			}
 
-			$plugin   = sanitize_text_field( wp_unslash( $_POST['plugin'] ) );
+			$plugin = sanitize_text_field( wp_unslash( $_POST['plugin'] ) );
+			seedprod_lite_set_wp_mail_smtp_source( $plugin );
 			$activate = activate_plugin( $plugin, '', false, true );
 
 			if ( ! is_wp_error( $activate ) ) {
@@ -526,7 +528,6 @@ function seedprod_lite_get_ai_credits() {
 				array(
 					'body'      => wp_json_encode( $data ),
 					'headers'   => $headers,
-					'sslverify' => false,
 					'timeout'   => 60,
 				)
 			);

@@ -105,13 +105,13 @@ var sp_CaptchaCallback = function sp_CaptchaCallback() {
 };
 function sp_send_request(token, id) {
   var data = jQuery("#sp-optin-form-" + id).serialize();
-  var j1 = jQuery.ajax({
+  var j1 = jQuery("#sp-optin-form-" + id + " input[name='site_token']").val() ? jQuery.ajax({
     url: seedprod_api_url + "subscribers",
     type: "post",
     dataType: "json",
     timeout: 5000,
     data: data
-  });
+  }) : jQuery.Deferred().resolve(null).promise();
 
   // add ajax class
   jQuery("#sp-optin-form-" + id + ' .sp-optin-submit').addClass('sp-ajax-striped sp-ajax-animated');

@@ -199,18 +199,7 @@ function seedprod_lite_v2_needs_pro_plugin() {
  * @return string IP address.
  */
 function seedprod_lite_v2_get_ip() {
-	// Check if ip is from the share internet.
-	$ip = '';
-	if ( ! empty( $_SERVER['HTTP_CLIENT_IP'] ) ) {
-		$ip = sanitize_text_field( wp_unslash( $_SERVER['HTTP_CLIENT_IP'] ) );
-	} elseif ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-		// Check if ip pass from proxy.
-		$ip = sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) );
-	} elseif ( ! empty( $_SERVER['REMOTE_ADDR'] ) ) {
-		$ip = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
-	}
-
-	return $ip;
+	return seedprod_lite_get_ip();
 }
 
 /**
@@ -255,7 +244,6 @@ function seedprod_lite_v2_check_wizard_availability() {
 		array(
 			'timeout'     => 3,
 			'redirection' => 0,
-			'sslverify'   => false,
 		)
 	);
 

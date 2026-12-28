@@ -250,11 +250,13 @@ function seedprod_lite_v2_toggle_favorite_template() {
  * Get template code from API.
  */
 function seedprod_lite_v2_get_template_code( $template_id ) {
+	$template_id = absint( $template_id );
+
 	// Get template code from SeedProd API.
 	$api_token = get_option( 'seedprod_api_token', '' );
 
-	// Determine API endpoint based on whether user has API key.
-	if ( empty( $api_token ) ) {
+	// A saved template can hold page settings, so a user without unfiltered_html gets only catalog templates.
+	if ( empty( $api_token ) || ! current_user_can( 'unfiltered_html' ) ) {
 		$api_url = SEEDPROD_API_URL . 'templates-preview';
 		$params  = array(
 			'id'     => $template_id,

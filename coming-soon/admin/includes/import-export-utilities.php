@@ -38,6 +38,33 @@ function seedprod_lite_v2_recursive_rmdir( $dir ) {
 }
 
 /**
+ * Whether the current import can store SVG files.
+ *
+ * @return boolean
+ */
+function seedprod_lite_v2_can_import_svg() {
+	return ( defined( 'WP_CLI' ) && WP_CLI ) || current_user_can( 'unfiltered_html' );
+}
+
+/**
+ * Get the names of the files in an import ZIP that the current import can store.
+ *
+ * @param ZipArchive $zip Open ZIP file.
+ * @return string[]
+ */
+function seedprod_lite_v2_get_importable_files( $zip ) {
+	$can_import_svg = seedprod_lite_v2_can_import_svg();
+	$names          = array();
+	for ( $i = 0; $i < $zip->numFiles; $i++ ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- ZipArchive property.
+		$name = $zip->getNameIndex( $i );
+		if ( $can_import_svg || ! preg_match( '/\.svgz?$/i', $name ) ) {
+			$names[] = $name;
+		}
+	}
+	return $names;
+}
+
+/**
  * Validate import ZIP file (V2 implementation).
  * Checks ZIP file structure and contents for security.
  *

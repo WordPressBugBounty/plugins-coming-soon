@@ -4,51 +4,118 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- *  Get IP
+ * Get the first valid IP address in a comma-separated list, without port or brackets.
+ *
+ * @since 6.20.15
+ * @param string $value IP address, or a list of IP addresses.
+ * @return string A valid IP address, or an empty string.
  */
-function seedprod_lite_get_ip() {
-	$ip                   = '';
-	$http_x_forwarder_for = ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) : null;
-	$http_client_ip       = ! empty( $_SERVER['HTTP_CLIENT_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CLIENT_IP'] ) ) : null;
-	$remote_addr          = ! empty( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : null;
+function seedprod_lite_parse_ip( $value ) {
+	foreach ( explode( ',', $value ) as $candidate ) {
+		$candidate = trim( $candidate );
+		$candidate = preg_match( '/^\[([^\]]+)\](?::\d+)?$/', $candidate, $m ) || preg_match( '/^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/', $candidate, $m ) ? $m[1] : $candidate;
+		if ( filter_var( $candidate, FILTER_VALIDATE_IP ) ) {
+			return $candidate;
+		}
+	}
+	return '';
+}
 
-	if ( null !== $http_x_forwarder_for && strlen( $http_x_forwarder_for ) > 6 ) {
-		$ip = wp_strip_all_tags( $http_x_forwarder_for );
-	} elseif ( null !== $http_client_ip && strlen( $http_client_ip ) > 6 ) {
-		$ip = wp_strip_all_tags( $http_client_ip );
-	} elseif ( null !== $remote_addr && strlen( $remote_addr ) > 6 ) {
-		$ip = wp_strip_all_tags( $remote_addr );
+/**
+ * Get the visitor IP address.
+ *
+ * @since 6.20.15
+ * @param boolean $remote_addr_only Use REMOTE_ADDR only.
+ * @return string A valid IP address, or 127.0.0.1 when none is found.
+ */
+function seedprod_lite_get_ip( $remote_addr_only = false ) {
+	$keys = $remote_addr_only ? array( 'REMOTE_ADDR' ) : array( 'HTTP_X_FORWARDED_FOR', 'HTTP_CLIENT_IP', 'REMOTE_ADDR' );
+	$ip   = '';
+
+	foreach ( $keys as $key ) {
+		if ( empty( $_SERVER[ $key ] ) ) {
+			continue;
+		}
+		$ip = seedprod_lite_parse_ip( sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) );
+		if ( $ip ) {
+			break;
+		}
 	}
 
-	if ( ! $ip ) {
-		$ip = '127.0.0.1';
+	if ( ! $remote_addr_only ) {
+		$filtered = apply_filters( 'seedprod_lite_get_ip', $ip );
+		if ( is_string( $filtered ) && filter_var( $filtered, FILTER_VALIDATE_IP ) ) {
+			$ip = $filtered;
+		} elseif ( $filtered !== $ip ) {
+			$ip = '';
+		}
 	}
 
-	return wp_strip_all_tags( $ip );
+	return $ip ? $ip : '127.0.0.1';
+}
+
+/**
+ * Get the post, term, author or post type that the current page shows.
+ *
+ * On a single view this is the post of the main query.
+ *
+ * @return WP_Post|WP_Term|WP_User|WP_Post_Type|null
+ */
+function seedprod_lite_get_shown_object() {
+	global $wp_query;
+
+	if ( is_singular() && $wp_query->post instanceof WP_Post ) {
+		return $wp_query->post;
+	}
+
+	return seedprod_lite_request_has_vars() ? null : get_queried_object();
+}
+
+/**
+ * Whether the request sets one of the given query vars with a URL argument or a form field.
+ *
+ * @param string[] $vars Optional. Query var names. Default: the vars that select a post, a post type or a search.
+ * @return bool
+ */
+function seedprod_lite_request_has_vars( $vars = array( 'p', 'page_id', 'name', 'pagename', 'attachment', 'attachment_id', 'subpost', 'subpost_id', 'post_type', 's' ) ) {
+	return array() !== array_intersect_key( $_GET + $_POST, array_flip( $vars ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- Reads only which names are present.
+}
+
+/**
+ * Whether the request is a plugin route: a home or front page view of a matched rewrite rule that sets a query var
+ * core does not define.
+ *
+ * @return bool
+ */
+function seedprod_lite_is_plugin_route() {
+	global $wp;
+
+	if ( empty( $wp->matched_rule ) || ! ( is_home() || is_front_page() ) ) {
+		return false;
+	}
+
+	// Count only the query vars that the matched rewrite rule sets.
+	$rule_vars = array();
+	parse_str( (string) $wp->matched_query, $rule_vars );
+	return array() !== array_diff(
+		array_intersect( array_keys( $rule_vars ), (array) $wp->public_query_vars ),
+		get_class_vars( 'WP' )['public_query_vars']
+	);
 }
 
 /**
  * Get the path that the default excluded URL keywords are tested against.
  *
- * A post or page that WordPress resolved is tested by its own page path. A home or front
- * page view of a plugin route (a matched rewrite rule that sets a query var core does not
- * define) is tested by the rule's own pattern. A 404 is tested by its request path.
+ * A post or page that WordPress resolved is tested by its own page path. A plugin route is
+ * tested by the pattern of its rewrite rule. A 404 is tested by its request path.
  *
  * @return string The path to test, or an empty string when no keyword may apply.
  */
 function seedprod_lite_get_excluded_url_path() {
 	global $wp;
 
-	// Count only the query vars that the matched rewrite rule sets.
-	$rule_vars = array();
-	parse_str( (string) $wp->matched_query, $rule_vars );
-	$plugin_vars = array_diff(
-		array_intersect( array_keys( $rule_vars ), (array) $wp->public_query_vars ),
-		get_class_vars( 'WP' )['public_query_vars']
-	);
-
-	$object       = get_queried_object();
-	$plugin_route = ( is_home() || is_front_page() ) && ! empty( $wp->matched_rule ) && ! empty( $plugin_vars );
+	$object       = seedprod_lite_get_shown_object();
+	$plugin_route = seedprod_lite_is_plugin_route();
 
 	if ( $object instanceof WP_Post && ! $plugin_route ) {
 		return (string) get_page_uri( $object );
@@ -58,7 +125,8 @@ function seedprod_lite_get_excluded_url_path() {
 		return (string) $wp->matched_rule;
 	}
 
-	if ( is_404() ) {
+	// A feed prints its posts also with the 404 status.
+	if ( is_404() && ! is_feed() ) {
 		$uri  = ! empty( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$path = explode( '?', $uri );
 		return $path[0];
@@ -66,6 +134,7 @@ function seedprod_lite_get_excluded_url_path() {
 
 	return '';
 }
+
 
 /**
  * Update cookie length for bypass url
@@ -1755,6 +1824,90 @@ function seedprod_lite_stripe_checkout_sign() {
 }
 
 /**
+ * Send a builder request to the template API. The account tokens stay on the server.
+ *
+ * @return void
+ */
+function seedprod_lite_builder_api() {
+	check_ajax_referer( 'seedprod_nonce' );
+
+	if ( ! current_user_can( apply_filters( 'seedprod_lpage_capability', 'edit_others_posts' ) ) ) {
+		wp_send_json( array( 'message' => __( 'You are not allowed to do this.', 'coming-soon' ) ), 403 );
+	}
+
+	// Each endpoint, with the method and the fields that the builder can send.
+	$endpoints = array(
+		'templates'         => array( 'GET', array( 'page', 'filter', 's', 'cat', 'id', 'dev_mode', 'free_subscribed' ) ),
+		'templates-preview' => array( 'GET', array( 'page', 'filter', 's', 'cat', 'id', 'dev_mode', 'free_subscribed' ) ),
+		'template-save'     => array( 'POST', array( 'type', 'name', 'code' ) ),
+		'template-update'   => array( 'POST', array( 'template_id', 'method' ) ),
+		'template-delete'   => array( 'POST', array( 'id' ) ),
+		'record-page'       => array( 'POST', array( 'page_uuid', 'page_type' ) ),
+	);
+	$allowed   = array(
+		'filter' => array( 'templates', 'cats', 'section_cats', 'sections', 'section_code', 'favorites', 'saved', 'saved-blocks' ),
+		'method' => array( 'attach', 'detach', 'remove-saved', 'remove-saved-section' ),
+	);
+
+	$endpoint = isset( $_POST['endpoint'] ) && is_string( $_POST['endpoint'] ) ? sanitize_key( $_POST['endpoint'] ) : '';
+	if ( ! isset( $endpoints[ $endpoint ] ) ) {
+		wp_send_json( array( 'message' => __( 'Invalid request.', 'coming-soon' ) ), 400 );
+	}
+	list( $method, $fields ) = $endpoints[ $endpoint ];
+
+	// A page save has the same rule.
+	if ( 'template-save' === $endpoint && ! current_user_can( 'unfiltered_html' ) ) {
+		wp_send_json( array( 'message' => __( 'You need the unfiltered_html capability to save a template.', 'coming-soon' ) ), 403 );
+	}
+
+	$input  = isset( $_POST['params'] ) && is_array( $_POST['params'] ) ? wp_unslash( $_POST['params'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The loop below sanitizes each field.
+	$params = array();
+	foreach ( $fields as $field ) {
+		if ( ! isset( $input[ $field ] ) || ! is_scalar( $input[ $field ] ) ) {
+			continue;
+		}
+		// The template code is JSON that the API stores as it is.
+		$value = 'code' === $field ? (string) $input[ $field ] : sanitize_text_field( $input[ $field ] );
+		if ( isset( $allowed[ $field ] ) && ! in_array( $value, $allowed[ $field ], true ) ) {
+			wp_send_json( array( 'message' => __( 'Invalid request.', 'coming-soon' ) ), 400 );
+		}
+		$params[ $field ] = $value;
+	}
+
+	$api_token            = (string) get_option( 'seedprod_api_token' );
+	$params['api_token']  = $api_token;
+	$params['site_token'] = (string) get_option( 'seedprod_token' );
+
+	$url  = SEEDPROD_API_URL . $endpoint;
+	$args = array(
+		'method'      => $method,
+		'timeout'     => 30,
+		'redirection' => 0,
+		'headers'     => array( 'Accept' => 'application/json' ),
+	);
+	if ( 'GET' === $method ) {
+		$url .= '?' . http_build_query( $params, '', '&' );
+	} else {
+		$args['body'] = $params;
+	}
+
+	$response = wp_remote_request( $url, $args );
+	$code     = (int) wp_remote_retrieve_response_code( $response );
+	$body     = (string) wp_remote_retrieve_body( $response );
+	// The API can repeat the token, for example in a pagination link.
+	if ( '' !== $api_token ) {
+		$body = str_replace( $api_token, '', $body );
+	}
+	$data = json_decode( $body );
+
+	if ( null === $data || $code < 200 || ( $code >= 300 && $code < 400 ) ) {
+		wp_send_json( array( 'message' => __( 'The request to SeedProd failed. Please try again.', 'coming-soon' ) ), $code >= 400 ? $code : 502 );
+	}
+
+	wp_send_json( $data, $code );
+}
+
+/**
  * Get timezones
  */
 function seedprod_lite_get_timezones() {
@@ -2859,3 +3012,137 @@ function seedprod_lite_guard_inline_block_scripts( $html ) {
 }
 add_filter( 'seedprod_lpage_content', 'seedprod_lite_guard_inline_block_scripts' );
 add_filter( 'seedprod_the_code', 'seedprod_lite_guard_inline_block_scripts' );
+
+/**
+ * Set the hidden site_token input of opt-in forms to the token of this site.
+ *
+ * @since 6.20.14
+ * @param string $html Rendered page HTML.
+ * @return string HTML with this site's token in each site_token input.
+ */
+function seedprod_lite_set_optin_site_token( $html ) {
+	if ( ! is_string( $html ) || false === strpos( $html, 'site_token' ) ) {
+		return $html;
+	}
+
+	$value = esc_attr( (string) get_option( 'seedprod_token' ) );
+
+	$out = preg_replace_callback(
+		'~<input\b[^>]*\bname=(["\'])site_token\1[^>]*>~i',
+		function ( $m ) use ( $value ) {
+			$tag = $m[0];
+			if ( preg_match( '~\svalue=(?:"[^"]*"|\'[^\']*\')~i', $tag ) ) {
+				return preg_replace_callback(
+					'~(\svalue=)(?:"[^"]*"|\'[^\']*\')~i',
+					function ( $v ) use ( $value ) {
+						return $v[1] . '"' . $value . '"';
+					},
+					$tag,
+					1
+				);
+			}
+			return preg_replace( '~\s*/?>$~', ' value="' . $value . '">', $tag );
+		},
+		$html
+	);
+
+	return null === $out ? $html : $out;
+}
+add_filter( 'seedprod_lpage_content', 'seedprod_lite_set_optin_site_token' );
+add_filter( 'seedprod_the_code', 'seedprod_lite_set_optin_site_token' );
+
+/**
+ * Record SeedProd as the install source of WP Mail SMTP.
+ *
+ * @since 6.20.15
+ *
+ * @param string $plugin Plugin basename.
+ */
+function seedprod_lite_set_wp_mail_smtp_source( $plugin ) {
+	if ( in_array( $plugin, array( 'wp-mail-smtp/wp_mail_smtp.php', 'wp-mail-smtp-pro/wp_mail_smtp.php' ), true ) ) {
+		// add_option() keeps the value of the plugin that installed WP Mail SMTP first.
+		add_option( 'wp_mail_smtp_source', 'seedprod' );
+	}
+}
+
+add_filter( 'wp_insert_post_data', 'seedprod_lite_guard_builder_settings', PHP_INT_MAX, 2 );
+add_filter( 'wp_insert_attachment_data', 'seedprod_lite_guard_builder_settings', PHP_INT_MAX, 2 );
+
+/**
+ * Only a user with unfiltered_html can change the builder settings through a post save.
+ *
+ * @param array $data    Slashed post data.
+ * @param array $postarr Post data of the request.
+ * @return array
+ */
+function seedprod_lite_guard_builder_settings( $data, $postarr ) {
+	// Settings that the plugin made for this one save.
+	$own = seedprod_lite_own_builder_settings();
+
+	if ( ! isset( $data['post_content_filtered'] ) || ! is_user_logged_in() || current_user_can( 'unfiltered_html' ) ) {
+		return $data;
+	}
+
+	if ( null !== $own ) {
+		$data['post_content_filtered'] = wp_slash( $own );
+		return $data;
+	}
+
+	global $wpdb;
+	$id = empty( $postarr['ID'] ) ? 0 : (int) $postarr['ID'];
+	if ( isset( $data['post_type'], $data['post_parent'] ) && 'revision' === $data['post_type'] ) {
+		$id = (int) $data['post_parent'];
+	}
+
+	$stored = $id ? $wpdb->get_row( $wpdb->prepare( "SELECT post_type, post_content_filtered FROM {$wpdb->posts} WHERE ID = %d", $id ) ) : null;
+
+	$is_builder_post = $stored && (
+		'seedprod' === $stored->post_type
+		|| metadata_exists( 'post', $id, '_seedprod_page' )
+		|| metadata_exists( 'post', $id, '_seedprod_edited_with_seedprod' )
+		|| metadata_exists( 'post', $id, '_seedprod_is_theme_template' )
+	);
+
+	// On other posts, another plugin can use the field for text or for a list.
+	$value     = ltrim( wp_unslash( $data['post_content_filtered'] ) );
+	$is_object = 0 === strpos( $value, '{' ) && is_array( json_decode( $value, true ) );
+
+	if ( $is_builder_post || $is_object ) {
+		$data['post_content_filtered'] = $stored ? wp_slash( $stored->post_content_filtered ) : '';
+	}
+
+	return $data;
+}
+
+/**
+ * Hold the settings of the next post save, and give them out one time.
+ *
+ * @param string|null $set Settings to hold.
+ * @return string|null
+ */
+function seedprod_lite_own_builder_settings( $set = null ) {
+	static $held = null;
+
+	$previous = $held;
+	$held     = $set;
+	return $previous;
+}
+
+/**
+ * Insert or update a post with settings that the plugin made.
+ *
+ * @param array $postarr  Unslashed post_content_filtered. Other fields as wp_insert_post() takes them.
+ * @param bool  $wp_error Return a WP_Error on failure.
+ * @return int|WP_Error
+ */
+function seedprod_lite_save_post_with_settings( $postarr, $wp_error = false ) {
+	$settings                         = (string) $postarr['post_content_filtered'];
+	$postarr['post_content_filtered'] = wp_slash( $settings );
+	seedprod_lite_own_builder_settings( $settings );
+
+	$result = empty( $postarr['ID'] ) ? wp_insert_post( $postarr, $wp_error ) : wp_update_post( $postarr, $wp_error );
+
+	// Do not hold the settings when the save stopped before the filter.
+	seedprod_lite_own_builder_settings();
+	return $result;
+}

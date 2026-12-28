@@ -88,9 +88,9 @@ if ( ! class_exists( 'SeedProd_Notifications' ) ) {
 		 * @since {VERSION}
 		 */
 		public function has_access() {
-			$access = true;
+			$access = false;
 
-			if ( current_user_can( 'install_plugins' ) ) {
+			if ( current_user_can( apply_filters( 'seedprod_main_menu_capability', 'edit_others_posts' ) ) ) {
 				$access = true;
 			}
 

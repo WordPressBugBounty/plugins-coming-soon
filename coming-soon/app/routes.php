@@ -69,6 +69,7 @@ if ( defined( 'DOING_AJAX' ) ) {
 	add_action( 'wp_ajax_seedprod_lite_save_app_settings', 'seedprod_lite_save_app_settings' );
 	add_action( 'wp_ajax_seedprod_lite_stripe_connect_nonce', 'seedprod_lite_stripe_connect_nonce' );
 	add_action( 'wp_ajax_seedprod_lite_stripe_checkout_sign', 'seedprod_lite_stripe_checkout_sign' );
+	add_action( 'wp_ajax_seedprod_lite_builder_api', 'seedprod_lite_builder_api' );
 
 	add_action( 'wp_ajax_seedprod_lite_template_subscribe', 'seedprod_lite_template_subscribe' );
 	add_action( 'wp_ajax_seedprod_lite_save_template', 'seedprod_lite_save_template' );
@@ -105,7 +106,6 @@ if ( defined( 'DOING_AJAX' ) ) {
 	add_action( 'wp_ajax_seedprod_lite_plugin_nonce', 'seedprod_lite_plugin_nonce' );
 
 	add_action( 'wp_ajax_nopriv_seedprod_lite_run_one_click_upgrade', 'seedprod_lite_run_one_click_upgrade' );
-	add_action( 'wp_ajax_seedprod_lite_upgrade_license', 'seedprod_lite_upgrade_license' );
 
 	add_action( 'wp_ajax_seedprod_lite_get_wpforms', 'seedprod_lite_get_wpforms' );
 	add_action( 'wp_ajax_seedprod_lite_get_wpform', 'seedprod_lite_get_wpform' );

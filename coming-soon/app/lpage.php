@@ -93,7 +93,7 @@ function seedprod_lite_new_lpage() {
 		}
 
 		// base page settings.
-		require_once SEEDPROD_PLUGIN_PATH . 'resources/data-templates/basic-page.php';
+		require SEEDPROD_PLUGIN_PATH . 'resources/data-templates/basic-page.php';
 		$settings            = json_decode( $seedprod_basic_lpage );
 		$settings->is_new    = true;
 		$settings->page_type = $type;
@@ -170,7 +170,7 @@ function seedprod_lite_new_lpage() {
 		$settings = wp_json_encode( $settings );
 
 		// Insert.
-		$id = wp_insert_post(
+		$id = seedprod_lite_save_post_with_settings(
 			array(
 				'menu_order'            => $menu_order,
 				'comment_status'        => 'closed',
@@ -517,6 +517,9 @@ function seedprod_lite_duplicate_lpage() {
 		}
 
 		$post = get_post( $id );
+		if ( ! $post || ( 'seedprod' !== $post->post_type && ! get_post_meta( $id, '_seedprod_page', true ) ) || ! current_user_can( 'edit_post', $id ) ) {
+			wp_send_json_error();
+		}
 		$json = $post->post_content_filtered;
 
 		$args = array(
@@ -832,18 +835,24 @@ function seedprod_lite_save_lpage() {
  * Get revisions.
  */
 function seedprod_lite_get_revisisons() {
+	check_ajax_referer( 'seedprod_nonce' );
+
 	if ( ! current_user_can( apply_filters( 'seedprod_get_revisions_capability', 'edit_others_posts' ) ) ) {
 		wp_send_json_error();
 	}
 
-	$lpage_id  = isset( $_POST['lpage_id'] ) ? absint( wp_unslash( $_POST['lpage_id'] ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$lpage_id = isset( $_POST['lpage_id'] ) ? absint( wp_unslash( $_POST['lpage_id'] ) ) : 0;
+	if ( ! current_user_can( 'edit_post', $lpage_id ) ) {
+		wp_send_json_error();
+	}
+
 	$revisions = wp_get_post_revisions( $lpage_id, array( 'numberposts' => 50 ) );
 	foreach ( $revisions as $k => $v ) {
 		$v->time_ago           = human_time_diff( strtotime( $v->post_date_gmt ) );
 		$v->post_date_formated = gmdate( 'M j \a\t ' . get_option( 'time_format' ), strtotime( $v->post_date ) );
 		$authordata            = get_userdata( $v->post_author );
-		$v->author_name        = $authordata->data->user_nicename;
-		$v->author_email       = md5( $authordata->data->user_email );
+		$v->author_name        = $authordata ? $authordata->data->user_nicename : '';
+		$v->author_email       = $authordata ? md5( $authordata->data->user_email ) : '';
 		unset( $v->post_content );
 		if ( empty( $v->post_content_filtered ) ) {
 			unset( $revisions[ $k ] );
@@ -960,9 +969,10 @@ function seedprod_lite_save_template() {
 			if ( 99999 != $template_id ) {
 				unset( $settings['document'] );
 				$template_code_merge = json_decode( $template_code, true );
-				if ( is_array( $template_code_merge ) ) {
-					$settings = $settings + $template_code_merge;
+				if ( ! is_array( $template_code_merge ) ) {
+					wp_send_json_error( null, 502 );
 				}
+				$settings = $settings + $template_code_merge;
 			}
 			// TODO pull in current pages content if any exists, make sure sections is empty before adding.
 			if ( ! empty( $_POST['lpage_type'] ) && 'post' == $_POST['lpage_type'] ) {
@@ -1040,7 +1050,8 @@ function seedprod_lite_get_template_code( $id ) {
 	$code = '';
 
 	$apikey = get_option( 'seedprod_api_token' );
-	if ( empty( $apikey ) ) {
+	// A saved template can hold page settings, so a user without unfiltered_html gets only catalog templates.
+	if ( empty( $apikey ) || ! current_user_can( 'unfiltered_html' ) ) {
 		$url = SEEDPROD_API_URL . 'templates-preview?id=' . $id . '&filter=template_code&api_token=' . $apikey;
 	} else {
 		$url = SEEDPROD_API_URL . 'templates?id=' . $id . '&filter=template_code&api_token=' . $apikey;

@@ -49,6 +49,7 @@ class SeedProd_Lite_Render {
 			if ( ! empty( $seedprod_settings['enable_coming_soon_mode'] ) || ! empty( $seedprod_settings['enable_maintenance_mode'] ) ) {
 				if ( function_exists( 'bp_is_active' ) ) {
 					add_action( 'template_redirect', array( &$this, 'render_comingsoon_page' ), 9 );
+					add_filter( 'rest_authentication_errors', array( $this, 'restrict_rest_api' ), 200 );
 				} else {
 					$priority = 10;
 					if ( function_exists( 'tve_frontend_enqueue_scripts' ) ) {
@@ -79,6 +80,7 @@ class SeedProd_Lite_Render {
 						add_action( 'template_redirect', 'seedprod_lite_csp4_render_comingsoon_page', $priority );
 					} else {
 						add_action( 'template_redirect', array( &$this, 'render_comingsoon_page' ), $priority );
+						add_filter( 'rest_authentication_errors', array( $this, 'restrict_rest_api' ), 200 );
 					}
 				}
 				add_action( 'init', array( &$this, 'remove_ngg_print_scripts' ) );
@@ -165,6 +167,98 @@ class SeedProd_Lite_Render {
 
 
 	/**
+	 * Close the core content routes of the REST API while the page covers the whole site.
+	 *
+	 * Runs after the core cookie check at priority 100, which sets the current user of the request.
+	 *
+	 * @param WP_Error|null|true $result Result of the earlier authentication checks.
+	 * @return WP_Error|null|true
+	 */
+	public function restrict_rest_api( $result ) {
+		global $wp, $wpdb;
+		$route = isset( $wp->query_vars['rest_route'] ) ? $wp->query_vars['rest_route'] : '';
+		// Core matches a route as a regular expression, so the dot of a namespace is any character.
+		if ( is_wp_error( $result ) || ! is_string( $route ) || ! preg_match( '#^/(wp/v2|oembed/1.0)(/|$)#i', $route ) ) {
+			return $result;
+		}
+
+		// A browser sends OPTIONS without credentials before a request from another origin.
+		$is_options = isset( $_SERVER['REQUEST_METHOD'] ) && 'OPTIONS' === $_SERVER['REQUEST_METHOD'];
+		if ( $is_options && ! isset( $_GET['_method'] ) && ! isset( $_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reads only which names are present.
+			return $result;
+		}
+
+		$seedprod_settings = json_decode( get_option( 'seedprod_settings' ) );
+		$is_maintenance    = empty( $seedprod_settings->enable_coming_soon_mode );
+		$page_id           = absint( get_option( $is_maintenance ? 'seedprod_maintenance_mode_page_id' : 'seedprod_coming_soon_page_id' ) );
+		$settings          = json_decode( (string) $wpdb->get_var( $wpdb->prepare( "SELECT post_content_filtered FROM $wpdb->posts WHERE ID = %d", $page_id ) ) );
+
+
+		/**
+		 * Filters whether a visitor without access can use a core content route of the REST API
+		 * while the Coming Soon or Maintenance page covers the whole site.
+		 *
+		 * @param bool   $allow Default false.
+		 * @param string $route REST route, for example /wp/v2/posts.
+		 */
+		if ( apply_filters( 'seedprod_allow_rest_api', false, $route ) ) {
+			return $result;
+		}
+
+		nocache_headers();
+
+		// Core sets no current user for a request that has a login cookie and no nonce.
+		$user = wp_get_current_user();
+		if ( ! $user->exists() ) {
+			$user = new WP_User( (int) wp_validate_auth_cookie( '', 'logged_in' ) );
+		}
+
+		// The block editor of a user who can write needs these routes.
+		if ( user_can( $user, 'edit_posts' ) || user_can( $user, 'edit_pages' ) || $this->has_role_access( $settings, $user ) || $this->has_bypass_cookie( $settings ) ) {
+			return $result;
+		}
+
+
+		return new WP_Error(
+			'seedprod_rest_unavailable',
+			__( 'The content of this site is not available at this time.', 'coming-soon' ),
+			array( 'status' => $is_maintenance ? 503 : rest_authorization_required_code() )
+		);
+	}
+
+
+	/**
+	 * Whether the visitor has the bypass cookie of the page.
+	 *
+	 * @param object|null $settings Page settings.
+	 * @return bool
+	 */
+	private function has_bypass_cookie( $settings ) {
+		$bypass_cookie = isset( $_COOKIE['wp-seedprod-bypass'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['wp-seedprod-bypass'] ) ) : '';
+		return ! empty( $settings->bypass_phrase ) && hash_equals( md5( $settings->bypass_phrase . get_current_blog_id() ), $bypass_cookie );
+	}
+
+	/**
+	 * Whether the role list of the page gives a user access. With no list, every logged-in user has access.
+	 *
+	 * @param object|null $settings Page settings.
+	 * @param WP_User     $user     User.
+	 * @return bool
+	 */
+	private function has_role_access( $settings, $user ) {
+		if ( empty( $settings->access_by_role ) ) {
+			return $user->exists();
+		}
+		foreach ( $settings->access_by_role as $v ) {
+			$v = str_replace( ' ', '', strtolower( $v ) );
+			if ( ( 'anyoneloggedin' === $v && $user->exists() ) || user_can( $user, $v ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Display the coming soon/ maintenance mode page
 	 */
 	public function render_comingsoon_page() {
@@ -194,13 +288,6 @@ class SeedProd_Lite_Render {
 		$sql       = "SELECT * FROM $tablename WHERE id= %d";
 		$safe_sql  = $wpdb->prepare( $sql, absint( $page_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$page      = $wpdb->get_row( $safe_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-
-		// Check if this page has been converted from legacy to native blocks.
-		$is_converted = get_post_meta( $page_id, '_seedprod_converted_from_legacy', true );
-		if ( '1' === $is_converted || 1 === $is_converted ) {
-			// Page has been converted - process WordPress native blocks.
-			$page->post_content = do_blocks( $page->post_content );
-		}
 
 		$settings = json_decode( $page->post_content_filtered );
 
@@ -242,19 +329,7 @@ class SeedProd_Lite_Render {
 		}
 
 		// Limit access by role. The bypass user has no role, so a valid bypass cookie skips the list.
-		$bypass_cookie = isset( $_COOKIE['wp-seedprod-bypass'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['wp-seedprod-bypass'] ) ) : '';
-		$has_bypass    = ! empty( $settings->bypass_phrase ) && hash_equals( md5( $settings->bypass_phrase . get_current_blog_id() ), $bypass_cookie );
-		if ( ! empty( $settings->access_by_role ) && ! $has_bypass ) {
-			foreach ( $settings->access_by_role as $v ) {
-				$v = str_replace( ' ', '', strtolower( $v ) );
-				if ( 'anyoneloggedin' == $v && is_user_logged_in() ) {
-					return false;
-				}
-				if ( current_user_can( $v ) ) {
-					return false;
-				}
-			}
-		} elseif ( is_user_logged_in() ) {
+		if ( $this->has_bypass_cookie( $settings ) ? is_user_logged_in() : $this->has_role_access( $settings, wp_get_current_user() ) ) {
 			return false;
 		}
 
